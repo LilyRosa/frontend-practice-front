@@ -1,9 +1,10 @@
 import api from "@/src/api/common/base.axios";
 import ProductShopping from "../interface/shopping-interfaces";
 import ProductShoppingOutput from "../interface/shopping-interfaces";
+import ProductShoppingCreate from "../interface/shopping-interfaces";
 
 export const createProduct = async (
-  productData: ProductShopping
+  productData: ProductShoppingCreate
 ): Promise<ProductShoppingOutput> => {
   try {
     const response = await api.post<ProductShoppingOutput>(
@@ -21,7 +22,7 @@ export const updateProduct = async (
   id: number
 ): Promise<ProductShoppingOutput> => {
   try {
-    const response = await api.put<ProductShoppingOutput>(
+    const response = await api.patch<ProductShoppingOutput>(
       `/shopping/${id}`,
       productData
     );

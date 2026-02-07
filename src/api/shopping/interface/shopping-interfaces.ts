@@ -3,6 +3,10 @@ export default interface ProductShopping {
   productGotten: boolean;
 }
 
+export default interface ProductShoppingCreate {
+  product: string;
+}
+
 export default interface ProductShoppingOutput {
   id: number;
   product: string;

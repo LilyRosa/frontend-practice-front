@@ -3,16 +3,23 @@ import { Button } from "primereact/button";
 import "./styles.css";
 import useShoppingTable from "./ShoppingTable";
 import "primeicons/primeicons.css";
-import { Toast } from "primereact/toast";
-import { ConfirmDialog } from "primereact/confirmdialog";
 import { DeleteProductView } from "../modals/DeleteProduct/DeleteProductView";
+import { CreateProductView } from "../modals/CreateProduct/CreateProductView";
+import { UpdateProductView } from "../modals/UpdateProduct/UpdateProductView";
 
 export const ShoppingTableView = ({}) => {
   const {
     products,
+    productToUpdate,
     confirmDelete,
     handleConfirmDelete,
+    handleConfirmCreate,
+    handleConfirmUpdate,
     onCloseDeleteModal,
+    onCloseCreateModal,
+    onCloseUpdateModal,
+    createProductModal,
+    updateProductModal,
     isCreateModalOpen,
     isDeleteModalOpen,
     isUpdateModalOpen,
@@ -30,6 +37,7 @@ export const ShoppingTableView = ({}) => {
           icon="pi pi-plus"
           size="large"
           className="p-button-create"
+          onClick={createProductModal}
         />
       </div>
       <div className="border border-pink-300 glassmorphism-table">
@@ -54,7 +62,13 @@ export const ShoppingTableView = ({}) => {
                   </div>
                 </td>
                 <td className="button-group flex gap-4 pt-2 pb-2">
-                  <Button icon="pi pi-pencil" className="p-button-table" />
+                  <Button
+                    icon="pi pi-pencil"
+                    className="p-button-table"
+                    onClick={() => {
+                      updateProductModal(p);
+                    }}
+                  />
                   <Button
                     icon="pi pi-trash"
                     className="p-button-table"
@@ -68,6 +82,23 @@ export const ShoppingTableView = ({}) => {
           </tbody>
         </table>
       </div>
+
+      {isCreateModalOpen && (
+        <CreateProductView
+          onConfirm={handleConfirmCreate}
+          onClose={onCloseCreateModal}
+          onCancel={onCloseCreateModal}
+        />
+      )}
+
+      {isUpdateModalOpen && (
+        <UpdateProductView
+          productToUpdate={productToUpdate}
+          onConfirm={handleConfirmUpdate}
+          onClose={onCloseUpdateModal}
+          onCancel={onCloseUpdateModal}
+        />
+      )}
 
       {isDeleteModalOpen && (
         <DeleteProductView

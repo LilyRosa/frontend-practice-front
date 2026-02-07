@@ -39,7 +39,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  color: rgb(54, 53, 53);
+  color: rgb(111, 24, 71);
   min-height: 100px;
   padding: 20px;
   font-size: 1.2rem;
@@ -53,16 +53,17 @@
 }
 
 .p-dialog-header {
-  background-color: rgb(251, 224, 238, 0.6);
+  background-color: rgb(251, 224, 238);
   height: 50px;
-  font-size: medium;
-  font-weight: lighter;
+  font-size: large;
+  font-weight: bold;
   border-top-left-radius: 20px;
   border-top-right-radius: 20px;
   padding: 10px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  color: rgb(164, 33, 103);
 }
 
 .p-dialog-header-icons .p-dialog-header-close {

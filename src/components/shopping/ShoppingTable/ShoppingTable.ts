@@ -1,12 +1,14 @@
 import ProductShopping from "@/src/api/shopping/interface/shopping-interfaces";
 import {
+  createProduct,
   deleteProduct,
   getAllProducts,
+  updateProduct,
 } from "@/src/api/shopping/service/shopping.service";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
 import ProductShoppingOutput from "../../../api/shopping/interface/shopping-interfaces";
 import { Toast } from "primereact/toast";
+import ProductShoppingCreate from "../../../api/shopping/interface/shopping-interfaces";
 
 const useShoppingTable = () => {
   const [loading, setLoading] = useState(true);
@@ -16,12 +18,15 @@ const useShoppingTable = () => {
   const [productToDelete, setProductToDelete] =
     useState<ProductShoppingOutput | null>(null);
 
+  const [productToUpdate, setProductToUpdate] =
+    useState<ProductShoppingOutput | null>(null);
+
   //Estados de los modales
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
-  const toast = useRef(null);
+  const toast = useRef<Toast>(null);
 
   //Cargar todos los productos
   const loadProducts = useCallback(async () => {
@@ -41,7 +46,7 @@ const useShoppingTable = () => {
   //Efecto de carga de productos
   useEffect(() => {
     loadProducts();
-  }, [loadProducts]);
+  }, [loadProducts, products]);
 
   //Close Modals
   const onCloseDeleteModal = () => {
@@ -49,15 +54,18 @@ const useShoppingTable = () => {
     setProductToDelete(null);
   };
 
+  const onCloseCreateModal = () => {
+    setIsCreateModalOpen(false);
+  };
+
   const onCloseUpdateModal = () => {
     setIsUpdateModalOpen(false);
-    // setProductToUpdate(null);
+    setProductToUpdate(null);
   };
 
   //Función para eliminar el producto
-  const deleteProductShopping = (productId: number) => {
-    deleteProduct(productId);
-    setProducts(products.filter((p) => p.id != productId));
+  const deleteProductShopping = async (productId: number) => {
+    await deleteProduct(productId);
     if (toast.current) {
       toast.current.show({
         severity: "success",
@@ -80,11 +88,111 @@ const useShoppingTable = () => {
     }
   };
 
+  //Funciones para crear productos
+
+  const createProductModal = () => {
+    setIsCreateModalOpen(true);
+  };
+
+  const createNewProduct = async (productName: string) => {
+    try {
+      const newProduct: ProductShoppingCreate = {
+        product: productName,
+      };
+      const createdProduct = await createProduct(newProduct);
+      setProducts((prev) => [...prev, createdProduct]);
+
+      if (toast.current) {
+        toast.current.show({
+          severity: "success",
+          summary: "Creado",
+          detail: "Producto creado correctamente",
+          life: 3000,
+        });
+      }
+
+      return createdProduct;
+    } catch (err) {
+      console.error("Error al crear producto:", err);
+      if (toast.current) {
+        toast.current.show({
+          severity: "error",
+          summary: "Error",
+          detail: "No se pudo crear el producto",
+          life: 3000,
+        });
+      }
+      throw err;
+    }
+  };
+
+  const handleConfirmCreate = (product: string) => {
+    createNewProduct(product);
+    onCloseCreateModal();
+  };
+
+  //Funciones para actualizar nombre de productos
+
+  const updateProductModal = (product: ProductShoppingOutput) => {
+    setProductToUpdate(product);
+    setIsUpdateModalOpen(true);
+  };
+
+  const updateNameProduct = async (newProductName: string) => {
+    if (!productToUpdate) return;
+    try {
+      const updatedData: ProductShopping = {
+        product: newProductName,
+        productGotten: productToUpdate.productGotten,
+      };
+      const updatedProduct = await updateProduct(
+        updatedData,
+        productToUpdate.id
+      );
+      setProducts((prev) =>
+        prev.map((p) => (p.id === productToUpdate.id ? updatedProduct : p))
+      );
+      if (toast.current) {
+        toast.current.show({
+          severity: "success",
+          summary: "Creado",
+          detail: "Producto creado correctamente",
+          life: 3000,
+        });
+      }
+
+      return updatedProduct;
+    } catch (err) {
+      console.error("Error al crear producto:", err);
+      if (toast.current) {
+        toast.current.show({
+          severity: "error",
+          summary: "Error",
+          detail: "No se pudo crear el producto",
+          life: 3000,
+        });
+      }
+      throw err;
+    }
+  };
+
+  const handleConfirmUpdate = (newProductName: string) => {
+    updateNameProduct(newProductName);
+    onCloseUpdateModal();
+  };
+
   return {
     products,
+    productToUpdate,
     confirmDelete,
     handleConfirmDelete,
+    handleConfirmCreate,
+    handleConfirmUpdate,
     onCloseDeleteModal,
+    onCloseCreateModal,
+    onCloseUpdateModal,
+    createProductModal,
+    updateProductModal,
     isCreateModalOpen,
     isDeleteModalOpen,
     isUpdateModalOpen,
