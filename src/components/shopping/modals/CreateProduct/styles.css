@@ -25,6 +25,10 @@
   background-color: rgb(81, 199, 81);
 }
 
+.p-button-accept:active {
+  background-color: rgb(17, 72, 17);
+}
+
 .p-button-reject:hover {
   background-color: red;
 }

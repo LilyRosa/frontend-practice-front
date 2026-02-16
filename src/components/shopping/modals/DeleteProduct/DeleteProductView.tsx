@@ -1,23 +1,19 @@
 import { ConfirmDialog } from "primereact/confirmdialog";
 import "./styles.css";
-import { Toast } from "primereact/toast";
 
 interface DeleteProductViewProps {
   onConfirm: () => void;
   onCancel: () => void;
   onClose: () => void;
-  toastRef;
 }
 
 export const DeleteProductView = ({
   onConfirm,
   onCancel,
   onClose,
-  toastRef,
 }: DeleteProductViewProps) => {
   return (
     <>
-      <Toast ref={toastRef} />
       <ConfirmDialog
         visible={true}
         header="Confirmación de Eliminación"

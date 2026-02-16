@@ -6,6 +6,7 @@ import "primeicons/primeicons.css";
 import { DeleteProductView } from "../modals/DeleteProduct/DeleteProductView";
 import { CreateProductView } from "../modals/CreateProduct/CreateProductView";
 import { UpdateProductView } from "../modals/UpdateProduct/UpdateProductView";
+import { Toast } from "primereact/toast";
 
 export const ShoppingTableView = ({}) => {
   const {
@@ -23,6 +24,8 @@ export const ShoppingTableView = ({}) => {
     isCreateModalOpen,
     isDeleteModalOpen,
     isUpdateModalOpen,
+    handleCheckboxChange,
+    updatingCheckbox,
     toast,
     loading,
     error,
@@ -30,6 +33,7 @@ export const ShoppingTableView = ({}) => {
 
   return (
     <div className="p-10 glassmorphism-panel">
+      <Toast ref={toast} position="bottom-right" className="custom-toast" />
       <div className="p-8 flex flex-col items-end">
         <Button
           aria-label="Nuevo Producto"
@@ -57,8 +61,20 @@ export const ShoppingTableView = ({}) => {
               <tr key={p.id} className="hover:bg-pink-100">
                 <td className="px-6 py-3">
                   <div className="flex gap-3">
-                    <input type="checkbox" className="p-check" />
-                    <span> {p.product}</span>
+                    <input
+                      type="checkbox"
+                      className="p-check"
+                      checked={p.productGotten || false}
+                      onChange={(e) =>
+                        handleCheckboxChange(p.id!, p.product, e.target.checked)
+                      }
+                      disabled={updatingCheckbox === p.id}
+                    />
+                    <span
+                      className={p.productGotten ? "product-completed" : ""}
+                    >
+                      {p.product}
+                    </span>
                   </div>
                 </td>
                 <td className="button-group flex gap-4 pt-2 pb-2">
@@ -68,6 +84,7 @@ export const ShoppingTableView = ({}) => {
                     onClick={() => {
                       updateProductModal(p);
                     }}
+                    disabled={p.productGotten}
                   />
                   <Button
                     icon="pi pi-trash"
@@ -105,7 +122,6 @@ export const ShoppingTableView = ({}) => {
           onConfirm={handleConfirmDelete}
           onCancel={onCloseDeleteModal}
           onClose={onCloseDeleteModal}
-          toastRef={toast}
         />
       )}
     </div>

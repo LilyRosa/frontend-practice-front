@@ -12,7 +12,7 @@ export const createProduct = async (
       productData
     );
     return response.data;
-  } catch (error) {
+  } catch (error: any) {
     throw error;
   }
 };
