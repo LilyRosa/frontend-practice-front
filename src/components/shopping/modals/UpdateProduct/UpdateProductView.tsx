@@ -3,8 +3,7 @@ import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog";
 import "./styles.css";
 import useUpdateProduct from "./UpdateProduct";
-import ProductShoppingOutput from "../../../../api/shopping/interface/shopping-interfaces";
-
+import { ProductShoppingOutput } from "@/src/api/shopping/interface/shopping-interfaces";
 interface UseUpdateProductProps {
   productToUpdate: ProductShoppingOutput | null;
   onConfirm: (product: string) => void;

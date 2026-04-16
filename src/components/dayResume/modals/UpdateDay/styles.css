@@ -1,0 +1,108 @@
+.panel {
+  width: 500px;
+  min-height: 180px;
+  background-color: rgb(242, 166, 206, 0.9);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  font-size: medium;
+  font-weight: 550;
+  color: rgb(92, 87, 89);
+  padding: 10px;
+}
+
+.panel-header {
+  color: deeppink;
+}
+
+.button {
+  width: 100px;
+  height: 30px;
+  background-color: deeppink;
+  margin: 5px;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+}
+
+.p-text {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: rgb(245, 220, 233);
+  border-radius: 5px;
+  padding: 5px;
+  margin: 10px;
+  height: 100px;
+  outline: none;
+  font-weight: normal;
+}
+
+.p-text:focus {
+  outline: none;
+  border: 2px solid deeppink !important;
+  border-radius: 5px;
+}
+
+.p-dialog-header {
+  background-color: rgb(251, 224, 238);
+  height: 50px;
+  font-weight: bold;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.p-dialog-title {
+  color: rgb(191, 3, 103);
+  font-size: large;
+}
+
+input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgb(68, 67, 67);
+  background-color: white;
+  border-radius: 50%;
+  margin: 2px;
+}
+
+input[type="radio"]:checked {
+  background-color: currentColor;
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 2px white;
+}
+
+.states-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  align-items: start;
+  padding: 1.25rem;
+  padding-top: 0.5rem;
+}
+
+.state-label {
+  transition: all 0.3s ease;
+}
+
+.state-label:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Ajuste para el grid */
+.states-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 1.25rem;
+  padding-top: 0.5rem;
+}
+
+.states-grid label {
+  width: 100%;
+}

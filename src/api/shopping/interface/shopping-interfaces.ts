@@ -1,13 +1,13 @@
-export default interface ProductShopping {
+export interface ProductShopping {
   product: string;
   productGotten: boolean;
 }
 
-export default interface ProductShoppingCreate {
+export interface ProductShoppingCreate {
   product: string;
 }
 
-export default interface ProductShoppingOutput {
+export interface ProductShoppingOutput {
   id: number;
   product: string;
   productGotten: boolean;

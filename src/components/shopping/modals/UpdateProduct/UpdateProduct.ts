@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import ProductShoppingOutput from "../../../../api/shopping/interface/shopping-interfaces";
-
+import { ProductShoppingOutput } from "@/src/api/shopping/interface/shopping-interfaces";
 interface UseUpdateProductProps {
   productToUpdate: ProductShoppingOutput | null;
   onConfirm: (product: string) => void;

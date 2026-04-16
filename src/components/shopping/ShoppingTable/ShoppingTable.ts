@@ -1,4 +1,3 @@
-import ProductShopping from "@/src/api/shopping/interface/shopping-interfaces";
 import {
   createProduct,
   deleteProduct,
@@ -6,10 +5,13 @@ import {
   updateProduct,
 } from "@/src/api/shopping/service/shopping.service";
 import { useCallback, useEffect, useRef, useState } from "react";
-import ProductShoppingOutput from "../../../api/shopping/interface/shopping-interfaces";
 import { Toast } from "primereact/toast";
-import ProductShoppingCreate from "../../../api/shopping/interface/shopping-interfaces";
 import debounce from "lodash.debounce";
+import {
+  ProductShopping,
+  ProductShoppingCreate,
+  ProductShoppingOutput,
+} from "@/src/api/shopping/interface/shopping-interfaces";
 
 const useShoppingTable = () => {
   const [loading, setLoading] = useState(true);

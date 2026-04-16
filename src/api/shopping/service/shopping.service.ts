@@ -1,7 +1,9 @@
 import api from "@/src/api/common/base.axios";
-import ProductShopping from "../interface/shopping-interfaces";
-import ProductShoppingOutput from "../interface/shopping-interfaces";
-import ProductShoppingCreate from "../interface/shopping-interfaces";
+import {
+  ProductShopping,
+  ProductShoppingCreate,
+  ProductShoppingOutput,
+} from "@/src/api/shopping/interface/shopping-interfaces";
 
 export const createProduct = async (
   productData: ProductShoppingCreate
@@ -12,7 +14,7 @@ export const createProduct = async (
       productData
     );
     return response.data;
-  } catch (error: any) {
+  } catch (error) {
     throw error;
   }
 };
