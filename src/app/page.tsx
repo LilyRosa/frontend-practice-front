@@ -1,65 +1,80 @@
-import Image from "next/image";
+"use client";
+
+import { useRouter } from "next/navigation";
+import "./styles.css";
+import { Button } from "primereact/button";
 
 export default function Home() {
+  const router = useRouter();
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="glassmorphism-panel p-10 m-5">
+      <div>
+        <h3>BIENVENIDO A MI PRACTICA DE DESARROLLO FRONTEND</h3>
+        <span>
+          Este proyecto ha sido desarrollado para practicar mis habilidades en
+          el desarrollo web, especificamente en el desarrollo front con el
+          framework de React Next.js.
+        </span>
+        <span>
+          Cuenta con varias secciones de miniproyectos interesantes e
+          interactivos que pueden ser de mucha ayuda. A continuación le muestro
+          lo que puede encontrar y una breve explicación de su uso
+        </span>
+
+        <dl>
+          <dt>Lista de Shopping</dt>
+          <dd>
+            En esta sección puede crear su propia lista de shopping y marcar o
+            eliminar los productos que desee.
+          </dd>
+
+          <dt>Planificación diaria</dt>
+          <dd>
+            En esta sección puede crear listas de las tareas que necesita hacer
+            en el día e irlas marcando en cuanto estén hechas.
+          </dd>
+
+          <dt>Resumen del día</dt>
+          <dd>
+            Aquí puedes marcar la emoción que ha prevalecido en tu día y una
+            pequeña descripción de este
+          </dd>
+
+          <dt>Mis gatos</dt>
+          <dd>
+            Sección para registrar los gatos que he tenido y sus características
+            y datos principales
+          </dd>
+
+          <dt>Pros y Contras</dt>
+          <dd>
+            Si tienes que tomar una decisión esta es la sección perfecta para
+            definir lo que ganas y pierdes con ella
+          </dd>
+
+          <dt>Reloj Digital</dt>
+          <dd>Permite ver la hora</dd>
+
+          <dt>Lugares del mundo</dt>
+          <dd>
+            Sección para llevar un registro de todos los lugares del mundo que
+            quieres conocer, poner el país en el que se encuentra y una breve
+            descripción de las experiencias que quieres vivir ahí
+          </dd>
+
+          <dt>Formación de colores</dt>
+          <dd>
+            Sección ideal para crear colores y obtener su código en formato RGB
+          </dd>
+        </dl>
+      </div>
+      <div>
+        <span>Si alguno de estos temas te interesan</span>
+        <Button
+          label="Iniciar sesión"
+          onClick={() => router.push("/auth/login")}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </div>
     </div>
   );
 }

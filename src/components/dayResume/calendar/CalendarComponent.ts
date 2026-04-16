@@ -29,7 +29,10 @@ const useCalendarComponent = () => {
     loadDayResume();
   }, [loadDayResume]);
 
-  //Actualizar los days
+  //Funciones para actualizar los days
+  /*const updateDayResume = async() =>{
+    
+  }*/
 
   //Modal de actualizar
   const updateDayModal = () => {
