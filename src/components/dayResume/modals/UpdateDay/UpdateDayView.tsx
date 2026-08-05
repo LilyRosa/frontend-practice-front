@@ -8,7 +8,9 @@ interface UseUpdateDayProps {
   onConfirm: (product: string) => void;
   onClose: () => void;
   onCancel: () => void;
+  onUpdate: () => void;
   visible?: boolean;
+  selectedDate: Date;
 }
 
 export const UpdateDayView = ({
@@ -16,23 +18,33 @@ export const UpdateDayView = ({
   onCancel,
   onClose,
   visible = true,
+  selectedDate,
+  onUpdate,
 }: UseUpdateDayProps) => {
-  const { handleCancel, handleClose } = useUpdateDay({
+  const {
+    handleCancel,
+    handleClose,
+    description,
+    setDescription,
+    selectedState,
+    setSelectedState,
+    handleSave,
+  } = useUpdateDay({
     onConfirm,
     onClose,
     onCancel,
+    selectedDate,
+    onUpdate,
   });
 
-  const [selectedState, setSelectedState] = useState<string>("");
-
   const states = [
-    { name: "Muy feliz", color: "#FFD700" },
-    { name: "Feliz", color: "#FF1493" },
-    { name: "Neutro", color: "#8b9b9b" },
-    { name: "Decepcionante", color: "#4CAF50" },
-    { name: "Triste", color: "#2196F3" },
-    { name: "Estresante", color: "#FF6600" },
-  ]; // Azul];
+    { name: "Muy Feliz", color: "#FFD700", value: "excited" },
+    { name: "Feliz", color: "#FF1493", value: "happy" },
+    { name: "Neutro", color: "#8b9b9b", value: "neutral" },
+    { name: "Decepcionante", color: "#4CAF50", value: "disappointed" },
+    { name: "Triste", color: "#2196F3", value: "sad" },
+    { name: "Estresante", color: "#FF6600", value: "stressed" },
+  ];
 
   return (
     <Dialog visible={visible} onHide={handleClose} header="Actualizar día">
@@ -44,7 +56,7 @@ export const UpdateDayView = ({
           <div className="states-grid mt-3">
             {states.map((s) => (
               <label
-                key={s.name}
+                key={s.value}
                 className="flex items-center gap-2"
                 style={{
                   boxShadow: `0 0 15px ${s.color}`,
@@ -53,20 +65,20 @@ export const UpdateDayView = ({
                   transition: "all 0.3s ease",
                   cursor: "pointer",
                   backgroundColor:
-                    selectedState === s.name ? `${s.color}60` : "transparent",
+                    selectedState === s.value ? `${s.color}60` : "transparent",
                 }}
               >
                 <input
                   type="radio"
                   name="dailyState"
-                  value={s.name}
+                  value={s.value}
                   onChange={(e) => setSelectedState(e.target.value)}
                   className="w-5 h-5 p-radio"
                   style={{
                     backgroundColor:
-                      selectedState === s.name ? s.color : "white",
+                      selectedState === s.value ? s.color : "white",
                     borderColor:
-                      selectedState === s.name ? s.color : "rgb(68, 67, 67)",
+                      selectedState === s.value ? s.color : "rgb(68, 67, 67)",
                   }}
                 />
 
@@ -76,13 +88,20 @@ export const UpdateDayView = ({
           </div>
         </div>
         <div className="flex flex-col">
-          <label htmlFor="" className="text-pink-700 font-bold text-xl">
+          <label
+            htmlFor="description"
+            className="text-pink-700 font-bold text-xl"
+          >
             Descripción de tu día
           </label>
-          <textarea className="p-text" />
+          <textarea
+            className="p-text"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
         </div>
         <div className="flex justify-end">
-          <Button label="Guardar" className="button" />
+          <Button label="Guardar" className="button" onClick={handleSave} />
           <Button label="Cancelar" className="button" onClick={handleCancel} />
         </div>
       </div>

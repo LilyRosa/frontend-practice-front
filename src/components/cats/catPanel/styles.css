@@ -1,0 +1,21 @@
+.p-button-create {
+  width: 200px;
+  height: 40px;
+  background-color: rgb(184, 16, 106);
+  font-size: large;
+  font-weight: bold;
+  color: white;
+  box-shadow: 0 8px 24px rgba(113, 41, 79, 0.6);
+  padding-left: 12px;
+  border-radius: 10px;
+}
+
+.p-button-create:hover {
+  background-color: rgb(249, 78, 169);
+  box-shadow: 0 8px 24px rgba(126, 35, 83, 0.6);
+  transform: scale(1.05);
+}
+
+.p-button-create:focus {
+  background-color: deeppink;
+}

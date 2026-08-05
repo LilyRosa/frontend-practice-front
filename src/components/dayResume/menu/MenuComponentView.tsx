@@ -34,7 +34,9 @@ export const MenuComponentView = ({
           <Button
             key={b}
             label={b}
-            className="buttonMenu"
+            className={`buttonMenu ${
+              selectedMonth === index ? "active-month" : ""
+            }`}
             onClick={() => onMonthChange(index)}
           />
         ))}

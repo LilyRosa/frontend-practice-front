@@ -13,7 +13,7 @@
   background-color: rgb(240, 178, 211, 0.6);
 }
 
-.buttonMenu:focus {
+.buttonMenu.active-month {
   background-color: rgba(226, 159, 195, 0.5);
   border-bottom: 4px solid deeppink;
   font-weight: bold;

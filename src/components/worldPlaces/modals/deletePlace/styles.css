@@ -1,0 +1,92 @@
+.p-button-dialog {
+  width: 100px;
+  height: 30px;
+  color: white;
+  margin: 10px;
+  margin-left: 2px;
+  border-radius: 20px;
+}
+
+.p-button-accept {
+  background-color: green;
+}
+
+.p-button-accept:hover {
+  background-color: rgb(81, 199, 81);
+}
+
+.p-button-reject:hover {
+  background-color: red;
+}
+
+.p-button-reject {
+  background-color: rgb(213, 65, 65);
+  margin-right: 2px;
+}
+
+.dialog {
+  background-color: rgb(242, 166, 206, 0.9);
+  width: 400px;
+  min-height: 200px;
+  font-size: large;
+  font-weight: bold;
+  border-radius: 20px;
+  border-color: 3px solid deeppink;
+}
+
+.p-confirm-dialog .p-dialog-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: rgb(111, 24, 71);
+  min-height: 100px;
+  padding: 20px;
+  font-size: 1.2rem;
+}
+
+.p-confirm-dialog .p-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 0 20px 20px 20px;
+}
+
+.p-dialog-header {
+  background-color: rgb(251, 224, 238);
+  height: 50px;
+  font-size: large;
+  font-weight: bold;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgb(164, 33, 103);
+}
+
+.p-dialog-header-icons .p-dialog-header-close {
+  background-color: deeppink;
+  border: 2px solid deeppink;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.p-dialog-header-icons .p-dialog-header-close .pi {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.p-dialog-header-close:hover {
+  background-color: rgb(243, 84, 169);
+}

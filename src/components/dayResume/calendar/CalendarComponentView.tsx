@@ -14,11 +14,20 @@ interface CalendarComponentViewProps {
 export const CalendarComponentView = ({
   selectedMonth,
 }: CalendarComponentViewProps) => {
-  const { isUpdateDayModalOpen, updateDayModal, onCloseUpdateModal } =
-    useCalendarComponent();
+  const {
+    isUpdateDayModalOpen,
+    updateDayModal,
+    onCloseUpdateModal,
+    refreshDayResumes,
+    getDayState,
+    getStateColor,
+    currentMonth,
+    setCurrentMonth,
+    currentYear,
+    setCurrentYear,
+  } = useCalendarComponent();
 
-  const [currentMonth, setCurrentMonth] = useState(new Date().getMonth());
-  const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
   //Actuaizar el mes
   useEffect(() => {
@@ -35,7 +44,7 @@ export const CalendarComponentView = ({
     "Domingo",
   ];
 
-  const getWeekdayName = (weekday) => {
+  const getWeekdayName = (weekday: number) => {
     const weekdays = [
       "Domingo",
       "Lunes",
@@ -62,7 +71,7 @@ export const CalendarComponentView = ({
 
   const monthInfo = getMonthDays(currentMonth, currentYear);
 
-  const getDayNumber = (index) => {
+  const getDayNumber = (index: number) => {
     const startWeekday = monthInfo.startWeekday;
     const daysInMonth = monthInfo.days;
 
@@ -70,6 +79,7 @@ export const CalendarComponentView = ({
 
     // Calcular el día del mes para esta posición
     const dayNumber = index - adjustedStartWeekday + 1;
+    console.log(dayNumber);
 
     // Si el día está dentro del rango del mes, mostrar el número, sino mostrar vacío
     if (dayNumber >= 1 && dayNumber <= daysInMonth) {
@@ -94,6 +104,28 @@ export const CalendarComponentView = ({
     return result >= 7 ? realTotal - 7 : realTotal;
   };
 
+  const handleDayClick = (dayNumber: number) => {
+    // Crear la fecha seleccionada
+    const date = new Date(currentYear, currentMonth, dayNumber);
+    setSelectedDate(date);
+    updateDayModal(); // Abrir el modal
+  };
+
+  const handleDaySaved = async () => {
+    await refreshDayResumes(); // Recargar los datos
+    onCloseUpdateModal(); // Cerrar el modal
+  };
+
+  const isDateFuture = (year: number, month: number, day: number) => {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const dateToCheck = new Date(year, month, day);
+    dateToCheck.setHours(0, 0, 0, 0);
+
+    return dateToCheck > today;
+  };
+
   return (
     <div className="p-10">
       <div className="grid grid-cols-7 gap-3">
@@ -113,23 +145,38 @@ export const CalendarComponentView = ({
             const buttonNum = i + 1;
             const dayNumber = getDayNumber(i);
             const hasNumber = dayNumber !== null;
+            const isFuture =
+              hasNumber && isDateFuture(currentYear, currentMonth, dayNumber!);
+            const dayState = hasNumber
+              ? getDayState(currentYear, currentMonth, dayNumber!)
+              : null;
+            const stateColor = getStateColor(dayState);
             return (
               <Button
                 key={buttonNum}
                 className="button-calendar"
                 label={dayNumber !== null ? dayNumber : ""}
-                onClick={updateDayModal}
-                disabled={!hasNumber}
+                onClick={() =>
+                  hasNumber && !isFuture && handleDayClick(dayNumber!)
+                }
+                disabled={!hasNumber || isFuture}
+                style={{
+                  backgroundColor: stateColor ? `${stateColor}30` : undefined,
+                  border: stateColor ? `2px solid ${stateColor}` : undefined,
+                  transition: "all 0.3s ease",
+                }}
               />
             );
           }
         )}
       </div>
-      {isUpdateDayModalOpen && (
+      {isUpdateDayModalOpen && selectedDate && (
         <UpdateDayView
+          selectedDate={selectedDate}
           onConfirm={() => {}}
           onCancel={onCloseUpdateModal}
           onClose={onCloseUpdateModal}
+          onUpdate={handleDaySaved}
         />
       )}
     </div>

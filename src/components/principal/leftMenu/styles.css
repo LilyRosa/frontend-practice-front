@@ -1,0 +1,13 @@
+.btnMenu {
+  height: 50px;
+  background-color: rgba(244, 114, 182, 0.25);
+  color: rgb(61, 57, 57);
+}
+
+.btnMenu:hover {
+  background-color: rgba(248, 85, 169, 0.25);
+}
+
+.container {
+  background-color: rgba(244, 114, 182, 0.25);
+}

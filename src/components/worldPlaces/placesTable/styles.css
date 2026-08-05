@@ -1,0 +1,113 @@
+/* Estilos para DataTable con glassmorphism */
+.glassmorphism-table .p-datatable {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+}
+
+.glassmorphism-table .p-datatable-thead > tr > th {
+  background: rgba(236, 72, 153, 0.3);
+  color: #9d174d;
+  font-weight: bold;
+  font-size: large;
+  border-color: rgba(236, 72, 153, 0.3);
+  height: 50px;
+}
+
+.glassmorphism-table .p-datatable-tbody > tr {
+  background: transparent;
+  color: #831843;
+}
+
+.glassmorphism-table .p-datatable-tbody > tr:hover {
+  background: rgba(236, 72, 153, 0.1);
+}
+
+.glassmorphism-table .p-datatable-tbody > tr.p-highlight {
+  background: rgba(236, 72, 153, 0.15);
+}
+
+/* Estilo para la fila expandida */
+.p-row-expansion {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Personalizar paginador */
+.p-paginator {
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 0 0 12px 12px;
+}
+
+.p-button-table {
+  width: 45px;
+  height: 45px;
+  background-color: rgb(244, 206, 226);
+  color: deeppink;
+  border-radius: 200px;
+  box-shadow: 0 8px 10px rgba(112, 66, 91, 0.6);
+}
+
+.p-button-table:hover {
+  background-color: rgb(243, 186, 216);
+}
+
+.p-button-table:active {
+  background-color: rgb(241, 152, 200);
+}
+
+.p-button-table:disabled {
+  opacity: 0.5;
+}
+
+.custom-datatable .p-datatable-tbody > tr {
+  border-bottom: 1px solid #f369a9 !important; /* Línea rosa suave */
+}
+
+.custom-datatable .p-datatable-tbody > tr:last-child {
+  border-bottom: none; /* Quitar línea de la última fila */
+}
+
+/* Si quieres líneas más visibles */
+.custom-datatable .p-datatable-tbody > tr {
+  border-bottom: 1px solid #e0b0b0 !important;
+}
+
+/* Para un estilo más sutil */
+.custom-datatable .p-datatable-tbody > tr {
+  border-bottom: 1px solid rgba(236, 72, 153, 0.15) !important;
+}
+
+/* styles.css - Añadir al final */
+
+/* Estilo para filas visitadas */
+.visited-row {
+  background-color: #fcaad3 !important;
+}
+
+/* Estilo para filas visitadas al hacer hover
+.visited-row:hover {
+  background-color: #f283c2 !important; 
+}*/
+
+/* Si quieres un efecto más sutil 
+.visited-row {
+  background: linear-gradient(
+    90deg,
+    rgba(236, 72, 153, 0.05) 0%,
+    rgba(236, 72, 153, 0.02) 100%
+  ) !important;
+}*/
+
+/* Si quieres que las filas rayadas también tengan el color */
+.p-datatable-striped
+  .p-datatable-tbody
+  > tr.p-datatable-row.visited-row:nth-child(even) {
+  background-color: #fdf2f8 !important;
+}
+
+.p-datatable-striped
+  .p-datatable-tbody
+  > tr.p-datatable-row.visited-row:nth-child(odd) {
+  background-color: #fce7f3 !important;
+}
