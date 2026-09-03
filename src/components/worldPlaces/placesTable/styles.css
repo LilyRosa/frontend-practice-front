@@ -1,4 +1,7 @@
-/* Estilos para DataTable con glassmorphism */
+/* ================================================================ */
+/* ESTILOS PARA DATATABLE CON GLASSMORPHISM */
+/* ================================================================ */
+
 .glassmorphism-table .p-datatable {
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
@@ -32,12 +35,19 @@
   background: rgba(255, 255, 255, 0.05) !important;
 }
 
-/* Personalizar paginador */
+/* ================================================================ */
+/* ESTILOS PARA PAGINADOR */
+/* ================================================================ */
+
 .p-paginator {
   background: rgba(255, 255, 255, 0.05) !important;
   backdrop-filter: blur(10px);
   border-radius: 0 0 12px 12px;
 }
+
+/* ================================================================ */
+/* ESTILOS PARA BOTONES */
+/* ================================================================ */
 
 .p-button-table {
   width: 45px;
@@ -60,54 +70,454 @@
   opacity: 0.5;
 }
 
-.custom-datatable .p-datatable-tbody > tr {
-  border-bottom: 1px solid #f369a9 !important; /* Línea rosa suave */
-}
+/* ================================================================ */
+/* ESTILOS PARA BORDES DE FILAS */
+/* ================================================================ */
 
-.custom-datatable .p-datatable-tbody > tr:last-child {
-  border-bottom: none; /* Quitar línea de la última fila */
-}
-
-/* Si quieres líneas más visibles */
-.custom-datatable .p-datatable-tbody > tr {
-  border-bottom: 1px solid #e0b0b0 !important;
-}
-
-/* Para un estilo más sutil */
 .custom-datatable .p-datatable-tbody > tr {
   border-bottom: 1px solid rgba(236, 72, 153, 0.15) !important;
 }
 
-/* styles.css - Añadir al final */
+.custom-datatable .p-datatable-tbody > tr:last-child {
+  border-bottom: none;
+}
 
-/* Estilo para filas visitadas */
+/* ================================================================ */
+/* ESTILOS PARA FILAS VISITADAS */
+/* ================================================================ */
+
 .visited-row {
   background-color: #fcaad3 !important;
 }
 
-/* Estilo para filas visitadas al hacer hover
-.visited-row:hover {
-  background-color: #f283c2 !important; 
-}*/
-
-/* Si quieres un efecto más sutil 
-.visited-row {
-  background: linear-gradient(
-    90deg,
-    rgba(236, 72, 153, 0.05) 0%,
-    rgba(236, 72, 153, 0.02) 100%
-  ) !important;
-}*/
-
-/* Si quieres que las filas rayadas también tengan el color */
 .p-datatable-striped
   .p-datatable-tbody
   > tr.p-datatable-row.visited-row:nth-child(even) {
-  background-color: #fdf2f8 !important;
+  background-color: #f03099 !important;
 }
 
 .p-datatable-striped
   .p-datatable-tbody
   > tr.p-datatable-row.visited-row:nth-child(odd) {
-  background-color: #fce7f3 !important;
+  background-color: #e63097 !important;
+}
+
+/* ================================================================ */
+/* ESTILOS PARA EL POPUP DEL FILTRO  */
+/* ================================================================ */
+
+/* Clase principal para el menú del filtro */
+.custom-filter-menu,
+.p-column-filter-overlay {
+  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 2px solid #ec4899 !important;
+  border-radius: 12px !important;
+  padding: 1.5rem !important;
+  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3) !important;
+  min-width: 280px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
+}
+
+/* Estilos para los elementos dentro del popup */
+.custom-filter-menu .p-column-filter-constraint,
+.p-column-filter-overlay .p-column-filter-constraint {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border-radius: 8px !important;
+  padding: 0.75rem !important;
+  margin-bottom: 0.75rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.75rem !important;
+  align-items: stretch !important;
+}
+
+.custom-filter-menu .p-column-filter-constraint:last-child,
+.p-column-filter-overlay .p-column-filter-constraint:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Estilo para el primer elemento (título del popup) */
+.custom-filter-menu .p-column-filter-constraint:first-child,
+.p-column-filter-overlay .p-column-filter-constraint:first-child {
+  background: rgba(236, 72, 153, 0.1) !important;
+  border-radius: 10px !important;
+  border: 2px solid #ec4899;
+  padding: 0.75rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+/* ================================================================ */
+/* ESTILOS PARA INPUTS EN EL POPUP */
+/* ================================================================ */
+
+.custom-filter-menu .p-inputtext,
+.p-column-filter-overlay .p-inputtext {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-radius: 8px !important;
+  padding: 0.5rem 1rem !important;
+  color: #831843 !important;
+  font-size: 0.9rem !important;
+  transition: all 0.3s ease !important;
+  width: 100% !important;
+}
+
+.custom-filter-menu .p-inputtext:focus,
+.p-column-filter-overlay .p-inputtext:focus {
+  border-color: #be185d !important;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2) !important;
+}
+
+/* ================================================================ */
+/* ESTILOS PARA DROPDOWNS EN EL POPUP */
+/* ================================================================ */
+
+/* Dropdowns en general */
+.custom-filter-menu .p-dropdown,
+.p-column-filter-overlay .p-dropdown {
+  background: white !important;
+  border: 2px solid #ec4899 !important;
+  border-radius: 8px !important;
+  min-width: 120px !important;
+  display: inline-flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Label del dropdown */
+.custom-filter-menu .p-dropdown .p-dropdown-label,
+.p-column-filter-overlay .p-dropdown .p-dropdown-label {
+  background: white !important;
+  color: #831843 !important;
+  padding: 0.5rem 1rem !important;
+  display: block !important;
+  opacity: 1 !important;
+}
+
+/* Flecha del dropdown */
+.custom-filter-menu .p-dropdown .p-dropdown-trigger,
+.p-column-filter-overlay .p-dropdown .p-dropdown-trigger {
+  background: white !important;
+  color: #ec4899 !important;
+  border-radius: 0 8px 8px 0 !important;
+  width: 2.5rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Panel del dropdown (el que se despliega) */
+.custom-filter-menu .p-dropdown-panel,
+.p-column-filter-overlay .p-dropdown-panel,
+.p-dropdown-panel {
+  background: white !important;
+  border: 2px solid #ec4899 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3) !important;
+  margin-top: 4px !important;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+  z-index: 9999 !important;
+  position: absolute !important;
+}
+
+/* Wrapper de items del dropdown */
+.custom-filter-menu .p-dropdown-panel .p-dropdown-items-wrapper,
+.p-column-filter-overlay .p-dropdown-panel .p-dropdown-items-wrapper,
+.p-dropdown-panel .p-dropdown-items-wrapper {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+}
+
+/* Lista de items del dropdown */
+.custom-filter-menu .p-dropdown-panel .p-dropdown-items,
+.p-column-filter-overlay .p-dropdown-panel .p-dropdown-items,
+.p-dropdown-panel .p-dropdown-items {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Cada item del dropdown */
+.custom-filter-menu .p-dropdown-panel .p-dropdown-items .p-dropdown-item,
+.p-column-filter-overlay .p-dropdown-panel .p-dropdown-items .p-dropdown-item,
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item {
+  background: white !important;
+  color: #831843 !important;
+  padding: 0.75rem 1rem !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+  border-bottom: 1px solid rgba(236, 72, 153, 0.1) !important;
+  min-height: 40px !important;
+  line-height: 1.5 !important;
+}
+
+/* Quitar borde del último item */
+.custom-filter-menu
+  .p-dropdown-panel
+  .p-dropdown-items
+  .p-dropdown-item:last-child,
+.p-column-filter-overlay
+  .p-dropdown-panel
+  .p-dropdown-items
+  .p-dropdown-item:last-child,
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item:last-child {
+  border-bottom: none !important;
+}
+
+/* Hover en los items */
+.custom-filter-menu .p-dropdown-panel .p-dropdown-items .p-dropdown-item:hover,
+.p-column-filter-overlay
+  .p-dropdown-panel
+  .p-dropdown-items
+  .p-dropdown-item:hover,
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item:hover {
+  background: #fce4ec !important;
+  color: #be185d !important;
+}
+
+/* Item seleccionado */
+.custom-filter-menu
+  .p-dropdown-panel
+  .p-dropdown-items
+  .p-dropdown-item.p-highlight,
+.p-column-filter-overlay
+  .p-dropdown-panel
+  .p-dropdown-items
+  .p-dropdown-item.p-highlight,
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight {
+  background: #f8bbd0 !important;
+  color: #9d174d !important;
+  font-weight: 600 !important;
+}
+
+/* Mensaje de vacío en dropdown */
+.p-dropdown-panel .p-dropdown-empty-message {
+  padding: 0.75rem 1rem !important;
+  color: #831843 !important;
+  background: white !important;
+}
+
+/* Dropdowns específicos del filtro (campo y operador) */
+.p-column-filter-overlay .p-column-filter-constraint .p-dropdown,
+.custom-filter-menu .p-column-filter-constraint .p-dropdown {
+  background: white !important;
+  border: 2px solid #ec4899 !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.p-column-filter-overlay .p-column-filter-constraint .p-dropdown:first-of-type,
+.custom-filter-menu .p-column-filter-constraint .p-dropdown:first-of-type {
+  min-width: 100px !important;
+}
+
+.p-column-filter-overlay .p-column-filter-constraint .p-dropdown:last-of-type,
+.custom-filter-menu .p-column-filter-constraint .p-dropdown:last-of-type {
+  min-width: 120px !important;
+}
+
+/* ================================================================ */
+/* ESTILOS PARA BOTONES DEL POPUP */
+/* ================================================================ */
+
+.custom-filter-menu .p-button,
+.p-column-filter-overlay .p-button {
+  background: #ec4899 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  color: white !important;
+  font-weight: 600 !important;
+  padding: 0.5rem 1rem !important;
+  transition: all 0.3s ease !important;
+}
+
+.custom-filter-menu .p-button:hover,
+.p-column-filter-overlay .p-button:hover {
+  background: #be185d !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.4) !important;
+}
+
+.custom-filter-menu .p-button:active,
+.p-column-filter-overlay .p-button:active {
+  transform: translateY(0) !important;
+}
+
+/* Botón secundario (Limpiar) */
+.custom-filter-menu .p-button.p-button-secondary,
+.p-column-filter-overlay .p-button.p-button-secondary {
+  background: rgba(236, 72, 153, 0.1) !important;
+  color: #831843 !important;
+  border: 2px solid rgba(236, 72, 153, 0.2) !important;
+}
+
+.custom-filter-menu .p-button.p-button-secondary:hover,
+.p-column-filter-overlay .p-button.p-button-secondary:hover {
+  background: rgba(236, 72, 153, 0.2) !important;
+  border-color: #ec4899 !important;
+}
+
+/* Botón de añadir regla */
+.custom-filter-menu .p-column-filter-add-rule,
+.p-column-filter-overlay .p-column-filter-add-rule {
+  color: #ec4899 !important;
+  font-weight: 600 !important;
+  padding: 0.5rem !important;
+  margin: 0.5rem 0 !important;
+  border: 2px dashed rgba(236, 72, 153, 0.3) !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+  background: rgba(255, 255, 255, 0.3) !important;
+  width: 100% !important;
+  justify-content: center !important;
+}
+
+.custom-filter-menu .p-column-filter-add-rule:hover,
+.p-column-filter-overlay .p-column-filter-add-rule:hover {
+  background: rgba(236, 72, 153, 0.1) !important;
+  border-color: #ec4899 !important;
+}
+
+/* ================================================================ */
+/* ESTILOS PARA ACERCAR EL BOTÓN DE FILTRO AL TÍTULO */
+/* ================================================================ */
+
+/* Hacer que el header de la columna use flex con alineación más compacta */
+.glassmorphism-table .p-datatable-thead > tr > th .p-column-header-content,
+.p-datatable .p-datatable-thead > tr > th .p-column-header-content {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.25rem !important;
+  justify-content: flex-start !important;
+}
+
+/* El contenedor del título */
+.glassmorphism-table .p-datatable-thead > tr > th .p-column-title,
+.p-datatable
+  .p-datatable-thead
+  > tr
+  > th
+  .p-column-header-content
+  .p-column-title {
+  margin-right: 0.15rem !important;
+}
+
+/* Botón de filtro */
+.glassmorphism-table .p-datatable-thead > tr > th .p-column-filter,
+.p-datatable
+  .p-datatable-thead
+  > tr
+  > th
+  .p-column-header-content
+  .p-column-filter {
+  margin: 0 !important;
+  padding: 0.25rem !important;
+  width: 1.8rem !important;
+  height: 1.8rem !important;
+  min-width: 1.8rem !important;
+}
+
+/* Botón de ordenamiento */
+.glassmorphism-table .p-datatable-thead > tr > th .p-sortable-column-icon,
+.p-datatable
+  .p-datatable-thead
+  > tr
+  > th
+  .p-column-header-content
+  .p-sortable-column-icon {
+  margin: 0 0.1rem !important;
+}
+
+/* Contenedor de botones (sort + filter) */
+.glassmorphism-table
+  .p-datatable-thead
+  > tr
+  > th
+  .p-column-header-content
+  .p-sortable-column-icon,
+.glassmorphism-table
+  .p-datatable-thead
+  > tr
+  > th
+  .p-column-header-content
+  .p-column-filter {
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+/* ================================================================ */
+/* ESTILOS PARA EL PAGINADOR - PÁGINA ACTIVA */
+/* ================================================================ */
+
+/* Estilo para el botón de la página activa */
+.p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+  background: #ec4899 !important;
+  color: white !important;
+  border-color: #ec4899 !important;
+  border-radius: 30px !important;
+  font-weight: bold !important;
+  width: 20px;
+}
+
+/* Efecto hover en las páginas */
+.p-paginator .p-paginator-pages .p-paginator-page:hover {
+  background: rgba(236, 72, 153, 0.2) !important;
+  color: #9d174d !important;
+  border-radius: 30px !important;
+}
+
+/* Estilo para los botones de navegación (anterior/siguiente) */
+.p-paginator .p-paginator-first,
+.p-paginator .p-paginator-prev,
+.p-paginator .p-paginator-next,
+.p-paginator .p-paginator-last {
+  color: #831843 !important;
+  border-radius: 50% !important;
+}
+
+.p-paginator .p-paginator-first:hover,
+.p-paginator .p-paginator-prev:hover,
+.p-paginator .p-paginator-next:hover,
+.p-paginator .p-paginator-last:hover {
+  background: rgba(236, 72, 153, 0.15) !important;
+  color: #be185d !important;
+}
+
+/* Estilo para el dropdown de filas por página */
+.p-paginator .p-dropdown {
+  border: 2px solid rgba(236, 72, 153, 0.3) !important;
+  border-radius: 8px !important;
+}
+
+.p-paginator .p-dropdown:hover {
+  border-color: #ec4899 !important;
+}
+
+/* Estilo para el texto de "Filas por página" */
+.p-paginator .p-paginator-current {
+  color: #831843 !important;
+}
+
+/* Asegurar que el paginador mantenga su estilo glassmorphism */
+.p-paginator {
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 0 0 12px 12px;
+  padding: 0.5rem !important;
+  border-top: 1px solid rgba(236, 72, 153, 0.15) !important;
 }

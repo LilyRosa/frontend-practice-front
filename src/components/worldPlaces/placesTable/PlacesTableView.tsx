@@ -6,12 +6,13 @@ import "./styles.css";
 import "primeicons/primeicons.css";
 import { Toast } from "primereact/toast";
 import usePlacesTable from "./PlacesTable";
-import { useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { CreatePlaceModal } from "../modals/createPlace/CreatePlaceModal";
 import { DeletePlaceDialog } from "../modals/deletePlace/DeletePlaceModal";
 import { UpdatePlaceModal } from "../modals/updatePlace/UpdatePlaceModal";
 import { WorldPlaceOutput } from "@/src/api/world-places/interfaces/worldPlaces.interfaces";
-import { useCountryFlags } from "@/src/hooks/useCountryFlags";
+//import { useCountryFlags } from "@/src/hooks/useCountryFlags";
+import { countryFlagMap, getCountryFlag } from "@/src/utils/countryFlags";
 
 export const PlacesTableView = ({}) => {
   const {
@@ -38,8 +39,6 @@ export const PlacesTableView = ({}) => {
     loading,
     error,
   } = usePlacesTable();
-
-  const { countryFlags, loading: flagsLoading } = useCountryFlags();
 
   // Estado para filas expandidas
   const [expandedRows, setExpandedRows] = useState(null);
@@ -99,13 +98,12 @@ export const PlacesTableView = ({}) => {
   };
 
   // Template para el país
+  // Template para el país - AHORA USANDO TU DICCIONARIO
   const countryBodyTemplate = (rowData: WorldPlaceOutput) => {
     const countryName = rowData.country || "";
-    // Buscar la bandera en el mapa (por nombre exacto o en minúsculas)
-    const flagEmoji =
-      countryFlags[countryName] ||
-      countryFlags[countryName.toLowerCase()] ||
-      "🏳️";
+
+    // Usa la función helper que ya tienes
+    const flagEmoji = getCountryFlag(countryName);
 
     return (
       <div className="flex items-center gap-2">
@@ -116,6 +114,68 @@ export const PlacesTableView = ({}) => {
           {countryName || "Sin país asignado"}
         </span>
       </div>
+    );
+  };
+
+  // Template para el filtro del campo "place"
+  const placeFilterTemplate = (options: any) => {
+    return (
+      <input
+        type="text"
+        value={options.value || ""}
+        onChange={(e) => options.filterCallback(e.target.value)}
+        placeholder="Buscar lugar..."
+        className="custom-filter-input"
+        style={{
+          padding: "0.5rem 1rem",
+          borderRadius: "20px",
+          border: "2px solid #ec4899",
+          backgroundColor: "rgba(255, 255, 255, 0.9)",
+          outline: "none",
+          fontSize: "0.9rem",
+          width: "200px",
+          transition: "all 0.3s ease",
+        }}
+        onFocus={(e) => {
+          e.target.style.borderColor = "#be185d";
+          e.target.style.boxShadow = "0 0 0 3px rgba(236, 72, 153, 0.2)";
+        }}
+        onBlur={(e) => {
+          e.target.style.borderColor = "#ec4899";
+          e.target.style.boxShadow = "none";
+        }}
+      />
+    );
+  };
+
+  // Template para el filtro del campo "country"
+  const countryFilterTemplate = (options: any) => {
+    return (
+      <input
+        type="text"
+        value={options.value || ""}
+        onChange={(e) => options.filterCallback(e.target.value)}
+        placeholder="Buscar país..."
+        className="custom-filter-input"
+        style={{
+          padding: "0.5rem 1rem",
+          borderRadius: "20px",
+          border: "2px solid #ec4899",
+          backgroundColor: "rgba(255, 255, 255, 0.9)",
+          outline: "none",
+          fontSize: "0.9rem",
+          width: "200px",
+          transition: "all 0.3s ease",
+        }}
+        onFocus={(e) => {
+          e.target.style.borderColor = "#be185d";
+          e.target.style.boxShadow = "0 0 0 3px rgba(236, 72, 153, 0.2)";
+        }}
+        onBlur={(e) => {
+          e.target.style.borderColor = "#ec4899";
+          e.target.style.boxShadow = "none";
+        }}
+      />
     );
   };
 
@@ -162,6 +222,7 @@ export const PlacesTableView = ({}) => {
 
             return className;
           }}
+          filterMenuClassName="custom-filter-menu"
           header={
             <div className="flex justify-between items-center p-2 bg-pink-300/20 ">
               <span className="text-pink-700 font-bold text-lg">
@@ -185,8 +246,11 @@ export const PlacesTableView = ({}) => {
             sortable
             filter
             filterPlaceholder="Buscar lugar..."
+            filterElement={placeFilterTemplate}
             body={placeBodyTemplate}
-            style={{ minWidth: "300px" }}
+            style={{
+              minWidth: "300px",
+            }}
           />
 
           <Column
@@ -195,6 +259,7 @@ export const PlacesTableView = ({}) => {
             sortable
             filter
             filterPlaceholder="Buscar país..."
+            filterElement={countryFilterTemplate}
             body={countryBodyTemplate}
             style={{ minWidth: "250px" }}
           />
