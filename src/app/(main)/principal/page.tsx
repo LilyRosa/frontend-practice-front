@@ -8,6 +8,7 @@ import WatchPage from "../watch/page";
 import DayResumePage from "../dayResume/page";
 import CatsPage from "../cats/page";
 import WorldPlacesPage from "../worldPlaces/page";
+import DailyRoutinePage from "../dailyRoutine/page";
 
 export default function PrincipalPage() {
   const [isLeftMenuOpen, setIsLeftMenuOpen] = useState(true);
@@ -38,6 +39,8 @@ export default function PrincipalPage() {
         return <WatchPage />;
       case "worldPlaces":
         return <WorldPlacesPage />;
+      case "dailyRoutine":
+        return <DailyRoutinePage />;
       default:
         return <div>Crea la pagina</div>;
     }

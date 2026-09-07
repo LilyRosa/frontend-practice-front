@@ -9,7 +9,7 @@ export const LeftMenu = ({ onSectionChange }: LeftMenuProps) => {
   console.log("LeftMenu montado, onSectionChange es:", onSectionChange); // Debug
   const sections = [
     { name: "Lista de Shopping", page: "shopping" },
-    { name: "Planificación Diaria", page: "x" },
+    { name: "Planificación Diaria", page: "dailyRoutine" },
     { name: "Resumen del Día", page: "dayResume" },
     { name: "Mis Gatos", page: "cats" },
     { name: "Pros y Contras", page: "prosContras" },
