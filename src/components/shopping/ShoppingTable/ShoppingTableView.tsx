@@ -1,14 +1,18 @@
 "use client";
-import { Button } from "primereact/button";
-import "./styles.css";
+
+import { Button } from "@/src/components/ui/Button";
+import { Checkbox } from "@/src/components/ui/Checkbox";
+import { Tooltip } from "@/src/components/ui/Tooltip";
+import { DataTable } from "@/src/components/ui/DataTable";
+import { Plus, Pencil, Trash2 } from "lucide-react";
+import { type ColumnDef } from "@tanstack/react-table";
 import useShoppingTable from "./ShoppingTable";
-import "primeicons/primeicons.css";
-import { DeleteProductView } from "../modals/DeleteProduct/DeleteProductView";
 import { CreateProductView } from "../modals/CreateProduct/CreateProductView";
 import { UpdateProductView } from "../modals/UpdateProduct/UpdateProductView";
-import { Toast } from "primereact/toast";
+import { DeleteProductView } from "../modals/DeleteProduct/DeleteProductView";
+import { ProductShoppingOutput } from "@/src/api/shopping/interface/shopping-interfaces";
 
-export const ShoppingTableView = ({}) => {
+export const ShoppingTableView = () => {
   const {
     products,
     productToUpdate,
@@ -26,79 +30,75 @@ export const ShoppingTableView = ({}) => {
     isUpdateModalOpen,
     handleCheckboxChange,
     updatingCheckbox,
-    toast,
     loading,
     error,
   } = useShoppingTable();
 
+  const columns: ColumnDef<ProductShoppingOutput>[] = [
+    {
+      accessorKey: "product",
+      header: "Producto",
+      cell: ({ row }) => {
+        const p = row.original;
+        return (
+          <div className="flex items-center gap-3">
+            <Checkbox
+              id={`product-${p.id}`}
+              checked={p.productGotten || false}
+              onChange={(e) =>
+                handleCheckboxChange(p.id!, p.product, e.target.checked)
+              }
+              disabled={updatingCheckbox === p.id}
+            />
+            <span
+              className={`text-body-medium ${
+                p.productGotten
+                  ? "line-through text-on-surface/50"
+                  : "text-on-surface"
+              }`}
+            >
+              {p.product}
+            </span>
+          </div>
+        );
+      },
+    },
+    {
+      id: "actions",
+      header: "Acciones",
+      cell: ({ row }) => {
+        const p = row.original;
+        return (
+          <div className="flex gap-2">
+            <Tooltip content="Editar" position="top">
+              <Button
+                variant="icon"
+                onClick={() => updateProductModal(p)}
+                disabled={p.productGotten}
+              >
+                <Pencil size={16} />
+              </Button>
+            </Tooltip>
+            <Tooltip content="Eliminar" position="top">
+              <Button variant="icon" onClick={() => confirmDelete(p)}>
+                <Trash2 size={16} />
+              </Button>
+            </Tooltip>
+          </div>
+        );
+      },
+    },
+  ];
+
   return (
-    <div className="p-10 glassmorphism-panel">
-      <Toast ref={toast} position="bottom-right" className="custom-toast" />
-      <div className="p-8 flex flex-col items-end">
-        <Button
-          aria-label="Nuevo Producto"
-          label="Nuevo Producto"
-          icon="pi pi-plus"
-          size="large"
-          className="p-button-create"
-          onClick={createProductModal}
-        />
+    <div className="p-10">
+      <div className="flex flex-col items-end mb-6">
+        <Button variant="primary" icon={Plus} onClick={createProductModal}>
+          Nuevo Producto
+        </Button>
       </div>
-      <div className="border border-pink-300 glassmorphism-table">
-        <table className="divide-y divide-pink-300 min-w-full items-start">
-          <thead className="bg-pink-300/50">
-            <tr>
-              <th className="text-xl text-pink-700 text-left px-6 py-2">
-                Producto
-              </th>
-              <th className="text-xl text-pink-700 text-left px-6 py-2">
-                Acciones
-              </th>
-            </tr>
-          </thead>
-          <tbody className="text-lg text-pink-500 font-bold divide-y divide-pink-300">
-            {products.map((p) => (
-              <tr key={p.id} className="hover:bg-pink-100">
-                <td className="px-6 py-3">
-                  <div className="flex gap-3">
-                    <input
-                      type="checkbox"
-                      className="p-check"
-                      checked={p.productGotten || false}
-                      onChange={(e) =>
-                        handleCheckboxChange(p.id!, p.product, e.target.checked)
-                      }
-                      disabled={updatingCheckbox === p.id}
-                    />
-                    <span
-                      className={p.productGotten ? "product-completed" : ""}
-                    >
-                      {p.product}
-                    </span>
-                  </div>
-                </td>
-                <td className="button-group flex gap-4 pt-2 pb-2">
-                  <Button
-                    icon="pi pi-pencil"
-                    className="p-button-table"
-                    onClick={() => {
-                      updateProductModal(p);
-                    }}
-                    disabled={p.productGotten}
-                  />
-                  <Button
-                    icon="pi pi-trash"
-                    className="p-button-table"
-                    onClick={() => {
-                      confirmDelete(p);
-                    }}
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+
+      <DataTable data={products} columns={columns} />
 
       {isCreateModalOpen && (
         <CreateProductView
@@ -120,7 +120,6 @@ export const ShoppingTableView = ({}) => {
       {isDeleteModalOpen && (
         <DeleteProductView
           onConfirm={handleConfirmDelete}
-          onCancel={onCloseDeleteModal}
           onClose={onCloseDeleteModal}
         />
       )}

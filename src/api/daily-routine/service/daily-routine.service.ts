@@ -10,7 +10,7 @@ import {
   DailyRoutineUpdate,
 } from "../interface/daily-routine.interfaces";
 
-export const createProduct = async (
+export const createActivity = async (
   drData: DailyRoutineCreate
 ): Promise<DailyRoutineOutput> => {
   try {
@@ -24,7 +24,7 @@ export const createProduct = async (
   }
 };
 
-export const updateProduct = async (
+export const updateActivity = async (
   drData: DailyRoutineUpdate,
   id: number
 ): Promise<DailyRoutineOutput> => {

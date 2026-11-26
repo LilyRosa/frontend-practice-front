@@ -1,32 +1,28 @@
-import { ConfirmDialog } from "primereact/confirmdialog";
-import "./styles.css";
+"use client";
+
+import { Modal } from "@/src/components/ui/Modal";
 
 interface DeleteProductViewProps {
   onConfirm: () => void;
-  onCancel: () => void;
   onClose: () => void;
 }
 
 export const DeleteProductView = ({
   onConfirm,
-  onCancel,
   onClose,
 }: DeleteProductViewProps) => {
   return (
-    <>
-      <ConfirmDialog
-        visible={true}
-        header="Confirmación de Eliminación"
-        message="¿Desea eliminar este producto permanentemente?"
-        acceptLabel="Aceptar"
-        rejectLabel="Cancelar"
-        accept={onConfirm}
-        reject={onCancel}
-        onHide={onClose}
-        acceptClassName="p-button-accept p-button-dialog"
-        rejectClassName="p-button-reject p-button-dialog"
-        className="dialog"
-      />
-    </>
+    <Modal
+      isOpen={true}
+      onClose={onClose}
+      title="Confirmación de Eliminación"
+      onConfirm={onConfirm}
+      confirmLabel="Aceptar"
+      cancelLabel="Cancelar"
+      size="sm"
+      confirmVariant="danger"
+    >
+      <p>¿Desea eliminar este producto permanentemente?</p>
+    </Modal>
   );
 };

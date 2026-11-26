@@ -1,11 +1,11 @@
 "use client";
 
-import { InputText } from "primereact/inputtext";
-import { Button } from "primereact/button";
 import "./style.css";
 import { useState } from "react";
 import { login } from "@/src/api/auth/service/auth.service";
 import { setToken } from "@/src/api/common/jwt";
+import { Input } from "@/src/components/ui/Input";
+import { Button } from "@/src/components/ui/Button";
 
 export default function Login() {
   const [user, setUser] = useState("");
@@ -29,50 +29,36 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-pink-100 via-pink-50 to-pink-100 px-4">
-      <div className="glassmorphism-panel max-w-md w-full p-10 rounded-3xl border border-white/30 shadow-lg backdrop-blur-md space-y-8">
-        <h1 className="text-pink-600 font-bold text-4xl text-center">
+    <div className="min-h-screen flex items-center justify-center bg-background px-4">
+      <div className="w-full max-w-md p-8 md:p-10 rounded-3xl bg-surface shadow-lg space-y-8">
+        <h1 className="text-primary font-bold text-3xl md:text-4xl text-center">
           Iniciar Sesión
         </h1>
-        <form onSubmit={handleSubmit} className="flex flex-col space-y-8">
-          <div className="flex flex-col">
-            <label htmlFor="user" className="text-pink-600 font-semibold mb-2">
-              Usuario
-            </label>
-            <InputText
-              id="user"
-              type="text"
-              placeholder="Ingrese el usuario"
-              className="glassmorphism-input"
-              value={user}
-              onChange={(e) => setUser(e.target.value)}
-              required
-            />
-          </div>
-          <div className="flex flex-col">
-            <label
-              htmlFor="password"
-              className="text-pink-600 font-semibold mb-2"
-            >
-              Contraseña
-            </label>
-            <InputText
-              id="password"
-              type="password"
-              placeholder="Ingrese la contraseña"
-              className="glassmorphism-input"
-              onChange={(e) => setPassword(e.target.value)}
-              value={password}
-              required
-            />
-          </div>
-          <div className="flex flex-col justify-center gap-4 sm:flex-row">
-            <Button
-              label="Ingresar"
-              className="p-button w-full py-3"
-              type="submit"
-            />
-          </div>
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+          <Input
+            id="user"
+            type="text"
+            label="Usuario"
+            placeholder="Ingrese el usuario"
+            value={user}
+            onChange={(e) => setUser(e.target.value)}
+            required
+          />
+
+          <Input
+            id="password"
+            type="password"
+            label="Contraseña"
+            placeholder="Ingrese la contraseña"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+
+          <Button variant="primary" onClick={doLogin}>
+            Ingresar
+          </Button>
         </form>
       </div>
     </div>

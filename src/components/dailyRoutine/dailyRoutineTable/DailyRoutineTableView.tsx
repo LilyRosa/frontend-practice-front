@@ -1,18 +1,21 @@
 "use client";
-import { Button } from "primereact/button";
-import "./styles.css";
-import useShoppingTable from "./ShoppingTable";
-import "primeicons/primeicons.css";
-import { DeleteProductView } from "../modals/DeleteProduct/DeleteProductView";
-import { CreateProductView } from "../modals/CreateProduct/CreateProductView";
-import { UpdateProductView } from "../modals/UpdateProduct/UpdateProductView";
-import { Toast } from "primereact/toast";
-import useDailyRoutineTable from "./DailyRoutineTable";
 
-export const DailyRoutineTableView = ({}) => {
+import { Button } from "@/src/components/ui/Button";
+import { Checkbox } from "@/src/components/ui/Checkbox";
+import { Tooltip } from "@/src/components/ui/Tooltip";
+import { DataTable } from "@/src/components/ui/DataTable";
+import { Plus, Pencil, Trash2 } from "lucide-react";
+import { type ColumnDef } from "@tanstack/react-table";
+import useDailyRoutineTable from "./DailyRoutineTable";
+import { CreateActivityModal } from "../modals/CreateActivity/CreateActivityModal";
+import { UpdateActivityModal } from "../modals/UpdateActivity/UpdateActivityModal";
+import { DeleteActivityModal } from "../modals/DeleteActivity/DeleteActivityModal";
+import { DailyRoutineOutput } from "@/src/api/daily-routine/interface/daily-routine.interfaces";
+
+export const DailyRoutineTableView = () => {
   const {
-    products,
-    productToUpdate,
+    activities,
+    activityToUpdate,
     confirmDelete,
     handleConfirmDelete,
     handleConfirmCreate,
@@ -20,117 +23,107 @@ export const DailyRoutineTableView = ({}) => {
     onCloseDeleteModal,
     onCloseCreateModal,
     onCloseUpdateModal,
-    createProductModal,
-    updateProductModal,
+    createActModal,
+    updateActModal,
     isCreateModalOpen,
     isDeleteModalOpen,
     isUpdateModalOpen,
     handleCheckboxChange,
     updatingCheckbox,
-    toast,
     loading,
     error,
   } = useDailyRoutineTable();
 
+  const columns: ColumnDef<DailyRoutineOutput>[] = [
+    {
+      accessorKey: "activity",
+      header: "Actividades",
+      cell: ({ row }) => {
+        const a = row.original;
+        return (
+          <div className="flex items-center gap-3">
+            <Checkbox
+              id={`activity-${a.id}`}
+              checked={a.activityDone || false}
+              onChange={(e) =>
+                handleCheckboxChange(a.id!, a.activity, e.target.checked)
+              }
+              disabled={updatingCheckbox === a.id}
+            />
+            <span
+              className={`text-body-medium ${
+                a.activityDone
+                  ? "line-through text-on-surface/50"
+                  : "text-on-surface"
+              }`}
+            >
+              {a.activity}
+            </span>
+          </div>
+        );
+      },
+    },
+    {
+      id: "actions",
+      header: "Acciones",
+      enableColumnFilter: false,
+      cell: ({ row }) => {
+        const a = row.original;
+        return (
+          <div className="flex gap-2">
+            <Tooltip content="Editar" position="top">
+              <Button
+                variant="icon"
+                onClick={() => updateActModal(a)}
+                disabled={a.activityDone}
+              >
+                <Pencil size={16} />
+              </Button>
+            </Tooltip>
+            <Tooltip content="Eliminar" position="top">
+              <Button variant="icon" onClick={() => confirmDelete(a)}>
+                <Trash2 size={16} />
+              </Button>
+            </Tooltip>
+          </div>
+        );
+      },
+    },
+  ];
+
   return (
-    <div className="p-10 glassmorphism-panel">
-      <Toast ref={toast} position="bottom-right" className="custom-toast" />
-      <div className="p-8 flex flex-col items-end">
-        <Button
-          aria-label="Nueva Actividad"
-          label="Nueva Actividad"
-          icon="pi pi-plus"
-          size="large"
-          className="p-button-create"
-          onClick={createProductModal}
-        />
-      </div>
-      <div className="border border-pink-300 glassmorphism-table">
-        <table className="divide-y divide-pink-300 min-w-full items-start">
-          <thead className="bg-pink-300/50">
-            <tr>
-              <th className="text-xl text-pink-700 text-left px-6 py-2">
-                Actividades
-              </th>
-              <th className="text-xl text-pink-700 text-left px-6 py-2">
-                Acciones
-              </th>
-            </tr>
-          </thead>
-          <tbody className="text-lg text-pink-500 font-bold divide-y divide-pink-300">
-            {products.map((p) => (
-              <tr key={p.id} className="hover:bg-pink-100">
-                <td className="px-6 py-3">
-                  <div className="flex gap-3">
-                    <input
-                      type="checkbox"
-                      className="p-check"
-                      checked={p.productGotten || false}
-                      onChange={(e) =>
-                        handleCheckboxChange(p.id!, p.product, e.target.checked)
-                      }
-                      disabled={updatingCheckbox === p.id}
-                    />
-                    <span
-                      className={p.productGotten ? "product-completed" : ""}
-                    >
-                      {p.product}
-                    </span>
-                  </div>
-                </td>
-                <td className="button-group flex gap-4 pt-2 pb-2">
-                  <Button
-                    icon="pi pi-pencil"
-                    className="p-button-table"
-                    onClick={() => {
-                      updateProductModal(p);
-                    }}
-                    disabled={p.productGotten}
-                  />
-                  <Button
-                    icon="pi pi-trash"
-                    className="p-button-table"
-                    onClick={() => {
-                      confirmDelete(p);
-                    }}
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <div className="p-10">
+      <div className="flex flex-col items-end mb-6">
+        <Button variant="primary" icon={Plus} onClick={createActModal}>
+          Nueva Actividad
+        </Button>
       </div>
 
-      {
-        isCreateModalOpen /* && (
-        <CreateProductView
+      <DataTable data={activities} columns={columns} />
+
+      {isCreateModalOpen && (
+        <CreateActivityModal
           onConfirm={handleConfirmCreate}
           onClose={onCloseCreateModal}
           onCancel={onCloseCreateModal}
         />
-      )*/
-      }
+      )}
 
-      {
-        isUpdateModalOpen /*&& (
-        <UpdateProductView
-          productToUpdate={productToUpdate}
+      {isUpdateModalOpen && (
+        <UpdateActivityModal
+          activityToUpdate={activityToUpdate}
           onConfirm={handleConfirmUpdate}
           onClose={onCloseUpdateModal}
           onCancel={onCloseUpdateModal}
         />
-      )*/
-      }
+      )}
 
-      {
-        isDeleteModalOpen /*&& (
-        <DeleteProductView
+      {isDeleteModalOpen && (
+        <DeleteActivityModal
           onConfirm={handleConfirmDelete}
-          onCancel={onCloseDeleteModal}
           onClose={onCloseDeleteModal}
         />
-      )*/
-      }
+      )}
     </div>
   );
 };

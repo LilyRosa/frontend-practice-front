@@ -1,26 +1,272 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ===== MODO CLARO ===== */
+  /* Primary */
+  --primary: #ac2471;
+  --on-primary: #ffffff;
+  --primary-container: #ff69b4;
+  --on-primary-container: #6e0044;
+
+  /* Secondary */
+  --secondary: #8d4868;
+  --on-secondary: #ffffff;
+  --secondary-container: #fea7cc;
+  --on-secondary-container: #7b3858;
+
+  /* Tertiary */
+  --tertiary: #fff1f6;
+  --on-tertiary: #412938;
+  --tertiary-container: #f4cee2;
+  --on-tertiary-container: #735666;
+
+  /* Error */
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+
+  /* Neutrales */
+  --background: #ead5db;
+  --on-background: #564149;
+  --surface: #ffe8ef;
+  --on-surface: #564149;
+  --outline: #897179;
+
+  /* Inverse */
+  --inverse-surface: #3a2d32;
+  --inverse-on-surface: #ffecf1;
+  --inverse-primary: #ffb0d0;
+
+  /* Acento vivo para icon buttons */
+  --accent-pink: #ec4899;
+  --on-accent-pink: #ffffff;
 }
 
 @theme inline {
+  /* Primary */
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+
+  /* Secondary */
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+
+  /* Tertiary */
+  --color-tertiary: var(--tertiary);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+
+  /* Error */
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+
+  /* Neutrales */
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-on-background: var(--on-background);
+  --color-surface: var(--surface);
+  --color-on-surface: var(--on-surface);
+  --color-outline: var(--outline);
+
+  --color-accent-pink: var(--accent-pink);
+  --color-on-accent-pink: var(--on-accent-pink);
+
+  /* Inverse */
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+  --color-inverse-primary: var(--inverse-primary);
+
+  /* ===== Tipografía (Tokens semánticos) ===== */
+  /* Headlines (títulos grandes) */
+  --text-headline-large: 2rem; /* 32px */
+  --text-headline-large--line-height: 2.5rem; /* 40px */
+  --text-headline-large--font-weight: 400;
+
+  --text-headline-small: 1.5rem; /* 24px */
+  --text-headline-small--line-height: 2rem; /* 32px */
+  --text-headline-small--font-weight: 400;
+
+  /* Titles (títulos medianos) */
+  --text-title-large: 1.375rem; /* 22px */
+  --text-title-large--line-height: 1.75rem; /* 28px */
+  --text-title-large--font-weight: 500;
+
+  --text-title-medium: 1rem; /* 16px */
+  --text-title-medium--line-height: 1.5rem; /* 24px */
+  --text-title-medium--font-weight: 500;
+
+  /* Body (párrafos) */
+  --text-body-large: 1rem; /* 16px */
+  --text-body-large--line-height: 1.5rem; /* 24px */
+  --text-body-large--font-weight: 400;
+
+  --text-body-medium: 0.875rem; /* 14px */
+  --text-body-medium--line-height: 1.25rem; /* 20px */
+  --text-body-medium--font-weight: 400;
+
+  /* Labels (botones, formularios) */
+  --text-label-large: 0.875rem; /* 14px */
+  --text-label-large--line-height: 1.25rem; /* 20px */
+  --text-label-large--font-weight: 500;
+
+  --text-label-small: 0.6875rem; /* 11px */
+  --text-label-small--line-height: 1rem; /* 16px */
+  --text-label-small--font-weight: 500;
+
+  /* Tipografías */
+  --font-heading: var(--font-geist-sans);
+  --font-body: var(--font-geist-sans);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  /* ===== MODO OSCURO ===== */
+  /* Primary */
+  --primary: #ffafd0;
+  --on-primary: #63003d;
+  --primary-container: #ac2471;
+  --on-primary-container: #ffcade;
+
+  /* Secondary */
+  --secondary: #ffafd0;
+  --on-secondary: #551a39;
+  --secondary-container: #8d4868;
+  --on-secondary-container: #ffcbde;
+
+  /* Tertiary */
+  --tertiary: #f3b6cb;
+  --on-tertiary: #4c2334;
+  --tertiary-container: #805062;
+  --on-tertiary-container: #ffcadb;
+
+  /* Error */
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+
+  /* Neutrales */
+  --background: #191113;
+  --on-background: #efdee0;
+  --surface: #312829;
+  --on-surface: #efdee0;
+  --outline: #9f8c8f;
+
+  /* Inverse */
+  --inverse-surface: #f3dde3;
+  --inverse-on-surface: #3a2d32;
+  --inverse-primary: #ac2471;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
+  color: var(--on-background);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== Utilidades de estado (Hover / Focus) ===== */
+
+/* Primary */
+@utility bg-primary-hover {
+  background-color: color-mix(
+    in oklch,
+    var(--primary) 92%,
+    var(--on-primary) 8%
+  );
+}
+@utility bg-primary-focus {
+  background-color: color-mix(
+    in oklch,
+    var(--primary) 88%,
+    var(--on-primary) 12%
+  );
+}
+
+/* Secondary */
+@utility bg-secondary-hover {
+  background-color: color-mix(
+    in oklch,
+    var(--secondary) 92%,
+    var(--on-secondary) 8%
+  );
+}
+@utility bg-secondary-focus {
+  background-color: color-mix(
+    in oklch,
+    var(--secondary) 88%,
+    var(--on-secondary) 12%
+  );
+}
+
+/* Tertiary */
+@utility bg-tertiary-hover {
+  background-color: color-mix(
+    in oklch,
+    var(--tertiary) 92%,
+    var(--on-tertiary) 8%
+  );
+}
+@utility bg-tertiary-focus {
+  background-color: color-mix(
+    in oklch,
+    var(--tertiary) 88%,
+    var(--on-tertiary) 12%
+  );
+}
+
+/* Error */
+@utility bg-error-hover {
+  background-color: color-mix(in oklch, var(--error) 92%, var(--on-error) 8%);
+}
+@utility bg-error-focus {
+  background-color: color-mix(in oklch, var(--error) 88%, var(--on-error) 12%);
+}
+
+/* Surface (tarjetas, inputs, etc.) */
+@utility bg-surface-hover {
+  background-color: color-mix(
+    in oklch,
+    var(--surface) 92%,
+    var(--on-surface) 8%
+  );
+}
+@utility bg-surface-focus {
+  background-color: color-mix(
+    in oklch,
+    var(--surface) 88%,
+    var(--on-surface) 12%
+  );
+}
+
+@utility shadow-icon-hover {
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+@utility shadow-icon {
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--primary) 20%, transparent),
+    0 6px 18px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@utility animate-slide-in {
+  animation: slide-in 0.3s ease-out;
 }

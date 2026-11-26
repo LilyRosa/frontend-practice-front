@@ -1,279 +1,131 @@
 "use client";
-import { Button } from "primereact/button";
-import { DataTable } from "primereact/datatable";
-import { Column } from "primereact/column";
-import "./styles.css";
-import "primeicons/primeicons.css";
-import { Toast } from "primereact/toast";
+
+import { Button } from "@/src/components/ui/Button";
+import { Tooltip } from "@/src/components/ui/Tooltip";
+import { DataTable } from "@/src/components/ui/DataTable";
+import { Plus, Pencil, Trash2, Check } from "lucide-react";
+import { type ColumnDef } from "@tanstack/react-table";
 import usePlacesTable from "./PlacesTable";
-import { useContext, useEffect, useState } from "react";
 import { CreatePlaceModal } from "../modals/createPlace/CreatePlaceModal";
 import { DeletePlaceDialog } from "../modals/deletePlace/DeletePlaceModal";
 import { UpdatePlaceModal } from "../modals/updatePlace/UpdatePlaceModal";
 import { WorldPlaceOutput } from "@/src/api/world-places/interfaces/worldPlaces.interfaces";
-//import { useCountryFlags } from "@/src/hooks/useCountryFlags";
-import { countryFlagMap, getCountryFlag } from "@/src/utils/countryFlags";
+import { getCountryFlag } from "@/src/utils/countryFlags";
 
-export const PlacesTableView = ({}) => {
+export const PlacesTableView = () => {
   const {
     places,
     placeToUpdate,
-
     onCloseDeleteModal,
     onOpenDeleteModal,
     onCloseCreateModal,
     onOpenCreatePlaceModal,
     onCloseUpdateModal,
     onOpenUpdatePlaceModal,
-
     handleCreatePlace,
     handleDeletePlace,
     handleUpdatePlace,
     handleUpdateVisitedPlace,
-
     isCreateModalOpen,
     isDeleteModalOpen,
     isUpdateModalOpen,
-
-    toast,
     loading,
     error,
   } = usePlacesTable();
 
-  // Estado para filas expandidas
-  const [expandedRows, setExpandedRows] = useState(null);
-
-  // Template para la fila expandida
-  const rowExpansionTemplate = (data) => {
-    return (
-      <div className="p-4 bg-pink-50/50">
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <h4 className="text-pink-700 font-bold">Detalles del Lugar</h4>
-            <p className="text-pink-600">
-              <textarea className="w-250">{data.description}</textarea>
-            </p>
+  // Columnas para TanStack
+  const columns: ColumnDef<WorldPlaceOutput>[] = [
+    {
+      accessorKey: "place",
+      header: "Lugar",
+      cell: ({ row }) => (
+        <span className="font-bold text-on-surface">{row.original.place}</span>
+      ),
+    },
+    {
+      accessorKey: "country",
+      header: "País",
+      cell: ({ row }) => {
+        const countryName = row.original.country || "";
+        const flagEmoji = getCountryFlag(countryName);
+        return (
+          <div className="flex items-center gap-2">
+            <span className="text-xl">{flagEmoji}</span>
+            <span className="text-on-surface">
+              {countryName || "Sin país asignado"}
+            </span>
           </div>
-        </div>
-      </div>
-    );
-  };
-
-  // Template para la columna de acciones
-  const actionBodyTemplate = (rowData: WorldPlaceOutput) => {
-    return (
-      <div className="flex gap-2">
-        <Button
-          icon="pi pi-pencil"
-          className="p-button-rounded p-button-text p-button-sm p-button-table"
-          onClick={() => onOpenUpdatePlaceModal(rowData)}
-          tooltip="Editar"
-          tooltipOptions={{ position: "top" }}
-        />
-        <Button
-          icon="pi pi-trash"
-          className="p-button-rounded p-button-text p-button-danger p-button-sm p-button-table"
-          onClick={() => onOpenDeleteModal(rowData)}
-          tooltip="Eliminar"
-          tooltipOptions={{ position: "top" }}
-        />
-        <Button
-          icon="pi pi-check"
-          className="p-button-rounded p-button-text p-button-sm p-button-table"
-          onClick={() => handleUpdateVisitedPlace(rowData)}
-          tooltip="Visitado"
-          tooltipOptions={{ position: "top" }}
-        />
-      </div>
-    );
-  };
-
-  // Template personalizado para el nombre del lugar
-  const placeBodyTemplate = (rowData: WorldPlaceOutput) => {
-    return (
-      <div className="flex items-center gap-2">
-        <span className="font-bold">{rowData.place}</span>
-      </div>
-    );
-  };
-
-  // Template para el país
-  // Template para el país - AHORA USANDO TU DICCIONARIO
-  const countryBodyTemplate = (rowData: WorldPlaceOutput) => {
-    const countryName = rowData.country || "";
-
-    // Usa la función helper que ya tienes
-    const flagEmoji = getCountryFlag(countryName);
-
-    return (
-      <div className="flex items-center gap-2">
-        <span className="text-xl" style={{ fontSize: "1.5rem" }}>
-          {flagEmoji}
-        </span>
-        <span className="text-pink-600">
-          {countryName || "Sin país asignado"}
-        </span>
-      </div>
-    );
-  };
-
-  // Template para el filtro del campo "place"
-  const placeFilterTemplate = (options: any) => {
-    return (
-      <input
-        type="text"
-        value={options.value || ""}
-        onChange={(e) => options.filterCallback(e.target.value)}
-        placeholder="Buscar lugar..."
-        className="custom-filter-input"
-        style={{
-          padding: "0.5rem 1rem",
-          borderRadius: "20px",
-          border: "2px solid #ec4899",
-          backgroundColor: "rgba(255, 255, 255, 0.9)",
-          outline: "none",
-          fontSize: "0.9rem",
-          width: "200px",
-          transition: "all 0.3s ease",
-        }}
-        onFocus={(e) => {
-          e.target.style.borderColor = "#be185d";
-          e.target.style.boxShadow = "0 0 0 3px rgba(236, 72, 153, 0.2)";
-        }}
-        onBlur={(e) => {
-          e.target.style.borderColor = "#ec4899";
-          e.target.style.boxShadow = "none";
-        }}
-      />
-    );
-  };
-
-  // Template para el filtro del campo "country"
-  const countryFilterTemplate = (options: any) => {
-    return (
-      <input
-        type="text"
-        value={options.value || ""}
-        onChange={(e) => options.filterCallback(e.target.value)}
-        placeholder="Buscar país..."
-        className="custom-filter-input"
-        style={{
-          padding: "0.5rem 1rem",
-          borderRadius: "20px",
-          border: "2px solid #ec4899",
-          backgroundColor: "rgba(255, 255, 255, 0.9)",
-          outline: "none",
-          fontSize: "0.9rem",
-          width: "200px",
-          transition: "all 0.3s ease",
-        }}
-        onFocus={(e) => {
-          e.target.style.borderColor = "#be185d";
-          e.target.style.boxShadow = "0 0 0 3px rgba(236, 72, 153, 0.2)";
-        }}
-        onBlur={(e) => {
-          e.target.style.borderColor = "#ec4899";
-          e.target.style.boxShadow = "none";
-        }}
-      />
-    );
-  };
+        );
+      },
+    },
+    {
+      id: "actions",
+      header: "Acciones",
+      enableColumnFilter: false,
+      cell: ({ row }) => {
+        const place = row.original;
+        return (
+          <div className="flex gap-2">
+            <Tooltip content="Editar" position="top">
+              <Button
+                variant="icon"
+                onClick={() => onOpenUpdatePlaceModal(place)}
+              >
+                <Pencil size={16} />
+              </Button>
+            </Tooltip>
+            <Tooltip content="Eliminar" position="top">
+              <Button variant="icon" onClick={() => onOpenDeleteModal(place)}>
+                <Trash2 size={16} />
+              </Button>
+            </Tooltip>
+            <Tooltip
+              content={place.visited ? "Ya visitado" : "Marcar como visitado"}
+              position="top"
+            >
+              <Button
+                variant="icon"
+                onClick={() => handleUpdateVisitedPlace(place)}
+              >
+                <Check size={16} />
+              </Button>
+            </Tooltip>
+          </div>
+        );
+      },
+    },
+  ];
 
   return (
-    <div className="p-10 glassmorphism-panel">
-      <Toast ref={toast} position="bottom-right" className="custom-toast" />
-
-      <div className="p-8 flex flex-col items-end">
-        <Button
-          aria-label="Nuevo Lugar"
-          label="Nuevo Lugar"
-          icon="pi pi-plus"
-          size="large"
-          className="p-button-create"
-          onClick={onOpenCreatePlaceModal}
-        />
+    <div className="p-10">
+      {/* Botón nuevo lugar */}
+      <div className="flex flex-col items-end mb-6">
+        <Button variant="primary" icon={Plus} onClick={onOpenCreatePlaceModal}>
+          Nuevo Lugar
+        </Button>
       </div>
 
-      <div className="border border-pink-300 glassmorphism-table ">
-        <DataTable
-          value={places}
-          expandedRows={expandedRows}
-          onRowToggle={(e) => setExpandedRows(e.data)}
-          rowExpansionTemplate={rowExpansionTemplate}
-          className="p-datatable-sm m-2"
-          paginator
-          rows={5}
-          rowsPerPageOptions={[5, 10, 25, 50]}
-          emptyMessage="No se encontraron lugares"
-          loading={loading}
-          sortMode="multiple"
-          removableSort
-          stripedRows
-          showGridlines
-          rowClassName={(data: WorldPlaceOutput) => {
-            // Clase base siempre presente
-            let className =
-              "hover:bg-pink-100 transition-colors duration-200 h-15";
+      {/* Tabla con expansión y filtros por columna */}
+      <DataTable
+        data={places}
+        columns={columns}
+        renderExpandedRow={(row) => (
+          <div className="p-4 bg-surface/50">
+            <h4 className="text-title-medium text-primary mb-2">
+              Detalles del Lugar
+            </h4>
+            <p className="text-body-medium text-on-surface/80">
+              {row.original.description || "Sin descripción"}
+            </p>
+          </div>
+        )}
+        getRowCanExpand={(row) => !!row.original.description}
+        rowClassName={(row) =>
+          row.original.visited ? "bg-primary/20" : "hover:bg-primary/5"
+        }
+      />
 
-            // Si el lugar ha sido visitado, añadir clase rosa
-            if (data.visited) {
-              className += " visited-row";
-            }
-
-            return className;
-          }}
-          filterMenuClassName="custom-filter-menu"
-          header={
-            <div className="flex justify-between items-center p-2 bg-pink-300/20 ">
-              <span className="text-pink-700 font-bold text-lg">
-                Lista de Lugares
-              </span>
-              <span className="text-pink-600 text-sm ">
-                Total: {places.length} lugares
-              </span>
-            </div>
-          }
-        >
-          <Column
-            expander
-            style={{ width: "3rem" }}
-            className="text-pink-500"
-          />
-
-          <Column
-            field="place"
-            header="Lugar"
-            sortable
-            filter
-            filterPlaceholder="Buscar lugar..."
-            filterElement={placeFilterTemplate}
-            body={placeBodyTemplate}
-            style={{
-              minWidth: "300px",
-            }}
-          />
-
-          <Column
-            field="country"
-            header="País"
-            sortable
-            filter
-            filterPlaceholder="Buscar país..."
-            filterElement={countryFilterTemplate}
-            body={countryBodyTemplate}
-            style={{ minWidth: "250px" }}
-          />
-
-          <Column
-            header="Acciones"
-            body={actionBodyTemplate}
-            style={{ width: "200px" }}
-            className="text-center"
-          />
-        </DataTable>
-      </div>
-
-      {/* Modal de Creación */}
+      {/* Modales */}
       {isCreateModalOpen && (
         <CreatePlaceModal
           onConfirm={handleCreatePlace}
@@ -282,7 +134,6 @@ export const PlacesTableView = ({}) => {
         />
       )}
 
-      {/* Modal de Actualización */}
       {isUpdateModalOpen && (
         <UpdatePlaceModal
           placeToUpdate={placeToUpdate}
@@ -292,12 +143,11 @@ export const PlacesTableView = ({}) => {
         />
       )}
 
-      {/* Modal de Eliminación */}
       {isDeleteModalOpen && (
         <DeletePlaceDialog
           onConfirm={handleDeletePlace}
-          onCancel={onCloseDeleteModal}
           onClose={onCloseDeleteModal}
+          onCancel={onCloseDeleteModal}
         />
       )}
     </div>

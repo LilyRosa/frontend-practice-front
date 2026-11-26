@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import "./styles.css";
 
-export const WatchComponentView = ({}) => {
+export const WatchComponentView = () => {
   const [date, setDate] = useState(new Date());
   const [hour, setHour] = useState(date.getHours());
   const [minutes, setMinutes] = useState(date.getMinutes());
@@ -21,22 +20,31 @@ export const WatchComponentView = ({}) => {
   }, []);
 
   return (
-    <div className="flex flex-row gap-1 justify-center items-center glassmorphism-panel p-10 mt-20 ml-10 mr-10">
-      <div className="number-container flex justify-center items-center">
+    <div className="flex flex-row gap-1 justify-center items-center p-10 mt-20 ml-10 mr-10 rounded-3xl bg-surface/10 border border-primary/35 shadow-[0_0_24px_rgba(244,114,182,0.25)] backdrop-blur-md">
+      {/* Horas */}
+      <div className="flex justify-center items-center w-[300px] h-[500px] rounded-[10px] bg-tertiary/40 border border-primary/35 shadow-[0_0_24px_rgba(244,114,182,0.3)] backdrop-blur-md font-bold text-[250px] text-primary">
         {String(hour).padStart(2, "0")}
       </div>
-      <div className="dots-container flex flex-col justify-between items-center ">
-        <div className="dot"></div>
-        <div className="dot"></div>
+
+      {/* Puntos */}
+      <div className="flex flex-col justify-between items-center w-[100px] h-[500px] rounded-[10px] bg-surface/40 pt-[200px] pb-[200px]">
+        <div className="w-[30px] h-[30px] rounded-full bg-primary opacity-60" />
+        <div className="w-[30px] h-[30px] rounded-full bg-primary opacity-60" />
       </div>
-      <div className="number-container flex justify-center items-center">
+
+      {/* Minutos */}
+      <div className="flex justify-center items-center w-[300px] h-[500px] rounded-[10px] bg-tertiary/40 border border-primary/35 shadow-[0_0_24px_rgba(244,114,182,0.3)] backdrop-blur-md font-bold text-[250px] text-primary">
         {String(minutes).padStart(2, "0")}
       </div>
-      <div className="dots-container flex flex-col justify-between items-center">
-        <div className="dot"></div>
-        <div className="dot"></div>
+
+      {/* Puntos */}
+      <div className="flex flex-col justify-between items-center w-[100px] h-[500px] rounded-[10px] bg-surface/40 pt-[200px] pb-[200px]">
+        <div className="w-[30px] h-[30px] rounded-full bg-primary opacity-60" />
+        <div className="w-[30px] h-[30px] rounded-full bg-primary opacity-60" />
       </div>
-      <div className="number-container flex justify-center items-center">
+
+      {/* Segundos */}
+      <div className="flex justify-center items-center w-[300px] h-[500px] rounded-[10px] bg-tertiary/40 border border-primary/35 shadow-[0_0_24px_rgba(244,114,182,0.3)] backdrop-blur-md font-bold text-[250px] text-primary">
         {String(seconds).padStart(2, "0")}
       </div>
     </div>

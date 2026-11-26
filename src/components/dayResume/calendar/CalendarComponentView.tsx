@@ -1,9 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import "./styles.css";
-import Calendar from "react-calendar";
-import { DayPicker } from "react-day-picker";
-import { Button } from "primereact/button";
 import { UpdateDayView } from "../modals/UpdateDay/UpdateDayView";
 import useCalendarComponent from "./CalendarComponent";
 
@@ -29,7 +25,6 @@ export const CalendarComponentView = ({
 
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
-  //Actuaizar el mes
   useEffect(() => {
     setCurrentMonth(selectedMonth);
   }, [selectedMonth]);
@@ -77,11 +72,8 @@ export const CalendarComponentView = ({
 
     const adjustedStartWeekday = startWeekday === 0 ? 6 : startWeekday - 1;
 
-    // Calcular el día del mes para esta posición
     const dayNumber = index - adjustedStartWeekday + 1;
-    console.log(dayNumber);
 
-    // Si el día está dentro del rango del mes, mostrar el número, sino mostrar vacío
     if (dayNumber >= 1 && dayNumber <= daysInMonth) {
       return dayNumber;
     }
@@ -105,15 +97,14 @@ export const CalendarComponentView = ({
   };
 
   const handleDayClick = (dayNumber: number) => {
-    // Crear la fecha seleccionada
     const date = new Date(currentYear, currentMonth, dayNumber);
     setSelectedDate(date);
-    updateDayModal(); // Abrir el modal
+    updateDayModal();
   };
 
   const handleDaySaved = async () => {
-    await refreshDayResumes(); // Recargar los datos
-    onCloseUpdateModal(); // Cerrar el modal
+    await refreshDayResumes();
+    onCloseUpdateModal();
   };
 
   const isDateFuture = (year: number, month: number, day: number) => {
@@ -127,21 +118,25 @@ export const CalendarComponentView = ({
   };
 
   return (
-    <div className="p-10">
-      <div className="grid grid-cols-7 gap-3">
-        {daysOfWeek.map((d) => (
-          <div
-            key={d}
-            className="flex justify-center items-center font-semibold text-xl text-gray-500 bg-pink-200/50"
-          >
-            {d}
-          </div>
-        ))}
-        {Array.from(
-          {
-            length: getRealTotal(),
-          },
-          (_, i) => {
+    <div className="p-10 flex justify-center">
+      {/* 🎨 Panel contenedor del calendario */}
+      <div className="w-full max-w-3xl bg-surface rounded-3xl shadow-lg p-6 md:p-8">
+        {/* Días de la semana como chips */}
+        <div className="grid grid-cols-7 gap-2 mb-2">
+          {daysOfWeek.map((d) => (
+            <div
+              key={d}
+              className="flex justify-center items-center py-2 rounded-lg bg-secondary/20 text-secondary font-semibold text-sm md:text-base"
+            >
+              <span className="hidden md:inline">{d}</span>
+              <span className="md:hidden">{d.charAt(0)}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Celdas de los días */}
+        <div className="grid grid-cols-7 gap-2">
+          {Array.from({ length: getRealTotal() }, (_, i) => {
             const buttonNum = i + 1;
             const dayNumber = getDayNumber(i);
             const hasNumber = dayNumber !== null;
@@ -151,25 +146,35 @@ export const CalendarComponentView = ({
               ? getDayState(currentYear, currentMonth, dayNumber!)
               : null;
             const stateColor = getStateColor(dayState);
+
             return (
-              <Button
+              <button
                 key={buttonNum}
-                className="button-calendar"
-                label={dayNumber !== null ? dayNumber : ""}
                 onClick={() =>
                   hasNumber && !isFuture && handleDayClick(dayNumber!)
                 }
                 disabled={!hasNumber || isFuture}
+                className={`aspect-square flex items-center justify-center rounded-xl text-body-medium font-medium transition-all
+                  ${!hasNumber ? "invisible" : ""}
+                  ${
+                    isFuture
+                      ? "text-on-surface/30 cursor-not-allowed"
+                      : "text-on-surface hover:bg-primary/10 hover:text-primary cursor-pointer"
+                  }
+                `}
                 style={{
                   backgroundColor: stateColor ? `${stateColor}30` : undefined,
                   border: stateColor ? `2px solid ${stateColor}` : undefined,
                   transition: "all 0.3s ease",
                 }}
-              />
+              >
+                {dayNumber}
+              </button>
             );
-          }
-        )}
+          })}
+        </div>
       </div>
+
       {isUpdateDayModalOpen && selectedDate && (
         <UpdateDayView
           selectedDate={selectedDate}

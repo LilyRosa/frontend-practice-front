@@ -5,13 +5,13 @@ import {
   updateProduct,
 } from "@/src/api/shopping/service/shopping.service";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Toast } from "primereact/toast";
 import debounce from "lodash.debounce";
 import {
   ProductShopping,
   ProductShoppingCreate,
   ProductShoppingOutput,
 } from "@/src/api/shopping/interface/shopping-interfaces";
+import { useToast } from "@/src/components/ui/ToastContext";
 
 const useShoppingTable = () => {
   const [loading, setLoading] = useState(true);
@@ -25,14 +25,14 @@ const useShoppingTable = () => {
   const [productToUpdate, setProductToUpdate] =
     useState<ProductShoppingOutput | null>(null);
 
-  //Estados de los modales
+  // Estados de los modales
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
-  const toast = useRef<Toast>(null);
+  const { showToast } = useToast();
 
-  //Cargar todos los productos
+  // Cargar todos los productos
   const loadProducts = useCallback(async () => {
     try {
       setLoading(true);
@@ -44,17 +44,18 @@ const useShoppingTable = () => {
     } catch (err) {
       console.log("Error al cargar los productos", err);
       setError("Error al cargar los productos");
+      showToast("Error al cargar los productos", "error");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [showToast]);
 
-  //Efecto de carga de productos
+  // Efecto de carga de productos
   useEffect(() => {
     loadProducts();
   }, [loadProducts]);
 
-  //Close Modals
+  // Close Modals
   const onCloseDeleteModal = () => {
     setIsDeleteModalOpen(false);
     setProductToDelete(null);
@@ -69,18 +70,14 @@ const useShoppingTable = () => {
     setProductToUpdate(null);
   };
 
-  //Función para eliminar el producto
+  // Función para eliminar el producto
   const deleteProductShopping = async (productId: number) => {
-    await deleteProduct(productId);
-    setProducts((prev) => prev.filter((p) => p.id !== productId));
-
-    if (toast.current) {
-      toast.current.show({
-        severity: "success",
-        summary: "Eliminado",
-        detail: "Producto eliminado correctamente",
-        life: 3000,
-      });
+    try {
+      await deleteProduct(productId);
+      setProducts((prev) => prev.filter((p) => p.id !== productId));
+      showToast("Producto eliminado correctamente", "success");
+    } catch {
+      showToast("No se pudo eliminar el producto", "error");
     }
   };
 
@@ -96,8 +93,7 @@ const useShoppingTable = () => {
     }
   };
 
-  //Funciones para crear productos
-
+  // Funciones para crear productos
   const createProductModal = () => {
     setIsCreateModalOpen(true);
   };
@@ -112,34 +108,17 @@ const useShoppingTable = () => {
         const newProducts = [...prev, createdProduct];
         return newProducts.sort((a, b) => a.product.localeCompare(b.product));
       });
-      if (toast.current) {
-        toast.current.show({
-          severity: "success",
-          summary: "Creado",
-          detail: "Producto creado correctamente",
-          life: 3000,
-        });
-      }
-
+      showToast("Producto creado correctamente", "success");
       return createdProduct;
     } catch (err: any) {
       if (err.response?.status === 409) {
-        toast.current?.show({
-          severity: "error",
-          summary: "Producto duplicado",
-          detail:
-            err.response?.data?.message || "Ese producto ya existe en la lista",
-          life: 4000,
-        });
+        showToast(
+          err.response?.data?.message || "Ese producto ya existe en la lista",
+          "error"
+        );
       } else {
         console.error("Error al crear producto:", err);
-
-        toast.current?.show({
-          severity: "error",
-          summary: "Error",
-          detail: "No se pudo crear el producto",
-          life: 3000,
-        });
+        showToast("No se pudo crear el producto", "error");
       }
       return null;
     }
@@ -150,8 +129,7 @@ const useShoppingTable = () => {
     onCloseCreateModal();
   };
 
-  //Funciones para actualizar nombre de productos
-
+  // Funciones para actualizar nombre de productos
   const updateProductModal = (product: ProductShoppingOutput) => {
     setProductToUpdate(product);
     setIsUpdateModalOpen(true);
@@ -174,26 +152,11 @@ const useShoppingTable = () => {
         );
         return newProducts.sort((a, b) => a.product.localeCompare(b.product));
       });
-      if (toast.current) {
-        toast.current.show({
-          severity: "success",
-          summary: "Actualizado",
-          detail: "Producto actualizado correctamente",
-          life: 3000,
-        });
-      }
-
+      showToast("Producto actualizado correctamente", "success");
       return updatedProduct;
     } catch (err) {
       console.error("Error al actualizar producto:", err);
-      if (toast.current) {
-        toast.current.show({
-          severity: "error",
-          summary: "Error",
-          detail: "No se pudo actualizar el producto",
-          life: 3000,
-        });
-      }
+      showToast("No se pudo actualizar el producto", "error");
       throw err;
     }
   };
@@ -203,7 +166,7 @@ const useShoppingTable = () => {
     onCloseUpdateModal();
   };
 
-  //Funciones para actualizar el checkbox
+  // Funciones para actualizar el checkbox
   const updateProductGottenStatus = async (
     productId: number,
     productName: string,
@@ -227,6 +190,7 @@ const useShoppingTable = () => {
           p.id === productId ? { ...p, productGotten: !productGotten } : p
         )
       );
+      showToast("No se pudo actualizar el estado del producto", "error");
     } finally {
       setUpdatingCheckbox(null);
     }
@@ -256,7 +220,7 @@ const useShoppingTable = () => {
     debouncedUpdateStatus(productId, productName, checked);
   };
 
-  //Effect de desmontado de debounce
+  // Effect de desmontado de debounce
   useEffect(() => {
     return () => {
       debouncedUpdateStatus.cancel();
@@ -280,7 +244,6 @@ const useShoppingTable = () => {
     isUpdateModalOpen,
     handleCheckboxChange,
     updatingCheckbox,
-    toast,
     loading,
     error,
   };

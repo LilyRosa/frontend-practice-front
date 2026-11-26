@@ -1,12 +1,12 @@
 "use client";
-import { Button } from "primereact/button";
-import "./styles.css";
+
+import { Button } from "@/src/components/ui/Button";
+import { Plus } from "lucide-react";
 import { CatCardView } from "../catCard/CatCardView";
 import useCatPanel from "./CatPanel";
 import { CreateCatModalView } from "../modals/createCat/CreateCatModalView";
-import { Toast } from "primereact/toast";
 
-export const CatPanelView = ({}) => {
+export const CatPanelView = () => {
   const {
     cats,
     isCreateModalOpen,
@@ -15,22 +15,16 @@ export const CatPanelView = ({}) => {
     handleCreateCat,
     updateCatCard,
     deleteCatCard,
-    toast,
   } = useCatPanel();
 
   return (
-    <div className=" flex flex-col">
-      <Toast ref={toast} position="bottom-right" className="custom-toast" />
+    <div className="flex flex-col">
       <div className="flex flex-col items-end">
-        <Button
-          className="p-button-create"
-          aria-label="Nuevo Gato"
-          label="Nuevo Gato"
-          icon="pi pi-plus"
-          size="large"
-          onClick={onOpenCreateModal}
-        />
+        <Button variant="primary" icon={Plus} onClick={onOpenCreateModal}>
+          Nuevo Gato
+        </Button>
       </div>
+
       <div className="grid grid-cols-4 gap-4 m-10 mt-10">
         {cats.map((c: CatOutput) => (
           <CatCardView

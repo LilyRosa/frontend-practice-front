@@ -9,22 +9,30 @@
 }
 
 .btn-inicio {
-  width: 200px;
-  height: 60px;
-  background-color: rgb(165, 5, 90);
-  box-shadow: 0 20px 48px rgba(244, 114, 182, 0.25);
+  width: 100%;
+  max-width: 220px;
+  height: 52px;
+  background-color: #1f2937; /* gris muy oscuro */
   color: white;
-  border-radius: 30px;
-  font-weight: bold;
-  font-size: x-large;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .btn-inicio:hover {
-  background-color: rgb(179, 6, 98);
+  background-color: #111827; /* aún más oscuro */
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
 }
 
 .btn-inicio:focus {
-  background-color: rgb(247, 59, 159);
+  background-color: #111827;
+  outline: 2px solid #f9a8d4; /* rosa suave para el foco */
+  outline-offset: 2px;
 }
 
 .main-panel {

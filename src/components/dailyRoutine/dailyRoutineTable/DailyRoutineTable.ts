@@ -1,63 +1,65 @@
-import {
-  createProduct,
-  deleteProduct,
-  getAllProducts,
-  updateProduct,
-} from "@/src/api/shopping/service/shopping.service";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Toast } from "primereact/toast";
 import debounce from "lodash.debounce";
+
 import {
-  ProductShopping,
-  ProductShoppingCreate,
-  ProductShoppingOutput,
-} from "@/src/api/shopping/interface/shopping-interfaces";
+  DailyRoutineCreate,
+  DailyRoutineOutput,
+  DailyRoutineUpdate,
+} from "@/src/api/daily-routine/interface/daily-routine.interfaces";
+import {
+  createActivity,
+  deleteActivity,
+  getAllActivities,
+  updateActivity,
+} from "@/src/api/daily-routine/service/daily-routine.service";
+import { useToast } from "@/src/components/ui/ToastContext";
 
 const useDailyRoutineTable = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [updatingCheckbox, setUpdatingCheckbox] = useState<number | null>(null);
 
-  const [products, setProducts] = useState<ProductShopping[]>([]);
-  const [productToDelete, setProductToDelete] =
-    useState<ProductShoppingOutput | null>(null);
+  const [activities, setActivities] = useState<DailyRoutineOutput[]>([]);
+  const [activityToDelete, setActivityToDelete] =
+    useState<DailyRoutineOutput | null>(null);
 
-  const [productToUpdate, setProductToUpdate] =
-    useState<ProductShoppingOutput | null>(null);
+  const [activityToUpdate, setActivityToUpdate] =
+    useState<DailyRoutineOutput | null>(null);
 
-  //Estados de los modales
+  // Estados de los modales
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
-  const toast = useRef<Toast>(null);
+  const { showToast } = useToast();
 
-  //Cargar todos los productos
-  const loadProducts = useCallback(async () => {
+  // Cargar todas las actividades
+  const loadActivities = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
-      const response = (await getAllProducts()).sort((a, b) =>
-        a.product.localeCompare(b.product)
+      const response = (await getAllActivities()).sort((a, b) =>
+        a.activity.localeCompare(b.activity)
       );
-      setProducts(response);
+      setActivities(response);
     } catch (err) {
-      console.log("Error al cargar los productos", err);
-      setError("Error al cargar los productos");
+      console.log("Error al cargar las actividades", err);
+      setError("Error al cargar las actividades");
+      showToast("Error al cargar las actividades", "error");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [showToast]);
 
-  //Efecto de carga de productos
+  // Efecto de carga de actividades
   useEffect(() => {
-    loadProducts();
-  }, [loadProducts]);
+    loadActivities();
+  }, [loadActivities]);
 
-  //Close Modals
+  // Close Modals
   const onCloseDeleteModal = () => {
     setIsDeleteModalOpen(false);
-    setProductToDelete(null);
+    setActivityToDelete(null);
   };
 
   const onCloseCreateModal = () => {
@@ -66,167 +68,134 @@ const useDailyRoutineTable = () => {
 
   const onCloseUpdateModal = () => {
     setIsUpdateModalOpen(false);
-    setProductToUpdate(null);
+    setActivityToUpdate(null);
   };
 
-  //Función para eliminar el producto
-  const deleteProductShopping = async (productId: number) => {
-    await deleteProduct(productId);
-    setProducts((prev) => prev.filter((p) => p.id !== productId));
-
-    if (toast.current) {
-      toast.current.show({
-        severity: "success",
-        summary: "Eliminado",
-        detail: "Producto eliminado correctamente",
-        life: 3000,
-      });
+  // Función para eliminar la actividad
+  const deleteActivityDR = async (id: number) => {
+    try {
+      await deleteActivity(id);
+      setActivities((prev) => prev.filter((a) => a.id !== id));
+      showToast("Actividad eliminada correctamente", "success");
+    } catch {
+      showToast("No se pudo eliminar la actividad", "error");
     }
   };
 
-  const confirmDelete = (product: ProductShoppingOutput) => {
-    setProductToDelete(product);
+  const confirmDelete = (activity: DailyRoutineOutput) => {
+    setActivityToDelete(activity);
     setIsDeleteModalOpen(true);
   };
 
   const handleConfirmDelete = () => {
-    if (productToDelete) {
-      deleteProductShopping(productToDelete.id);
+    if (activityToDelete) {
+      deleteActivityDR(activityToDelete.id);
       onCloseDeleteModal();
     }
   };
 
-  //Funciones para crear productos
-
-  const createProductModal = () => {
+  // Funciones para crear actividades
+  const createActModal = () => {
     setIsCreateModalOpen(true);
   };
 
-  const createNewProduct = async (productName: string) => {
+  const createNewActivity = async (activity: string) => {
     try {
-      const newProduct: ProductShoppingCreate = {
-        product: productName,
+      const newActivity: DailyRoutineCreate = {
+        activity: activity,
       };
-      const createdProduct = await createProduct(newProduct);
-      setProducts((prev) => {
-        const newProducts = [...prev, createdProduct];
-        return newProducts.sort((a, b) => a.product.localeCompare(b.product));
+      const createdActivity = await createActivity(newActivity);
+      setActivities((prev) => {
+        const newActivities = [...prev, createdActivity];
+        return newActivities.sort((a, b) =>
+          a.activity.localeCompare(b.activity)
+        );
       });
-      if (toast.current) {
-        toast.current.show({
-          severity: "success",
-          summary: "Creado",
-          detail: "Producto creado correctamente",
-          life: 3000,
-        });
-      }
-
-      return createdProduct;
+      showToast("Actividad creada correctamente", "success");
+      return createdActivity;
     } catch (err: any) {
       if (err.response?.status === 409) {
-        toast.current?.show({
-          severity: "error",
-          summary: "Producto duplicado",
-          detail:
-            err.response?.data?.message || "Ese producto ya existe en la lista",
-          life: 4000,
-        });
+        showToast(
+          err.response?.data?.message || "Esa actividad ya existe en la lista",
+          "error"
+        );
       } else {
-        console.error("Error al crear producto:", err);
-
-        toast.current?.show({
-          severity: "error",
-          summary: "Error",
-          detail: "No se pudo crear el producto",
-          life: 3000,
-        });
+        console.error("Error al crear la actividad:", err);
+        showToast("No se pudo crear la actividad", "error");
       }
       return null;
     }
   };
 
-  const handleConfirmCreate = (product: string) => {
-    createNewProduct(product);
+  const handleConfirmCreate = (activity: string) => {
+    createNewActivity(activity);
     onCloseCreateModal();
   };
 
-  //Funciones para actualizar nombre de productos
-
-  const updateProductModal = (product: ProductShoppingOutput) => {
-    setProductToUpdate(product);
+  // Funciones para actualizar nombre de las actividades
+  const updateActModal = (activity: DailyRoutineOutput) => {
+    setActivityToUpdate(activity);
     setIsUpdateModalOpen(true);
   };
 
-  const updateNameProduct = async (newProductName: string) => {
-    if (!productToUpdate) return;
+  const updateNameActivity = async (newActivityName: string) => {
+    if (!activityToUpdate) return;
     try {
-      const updatedData: ProductShopping = {
-        product: newProductName,
-        productGotten: productToUpdate.productGotten,
+      const updatedData: DailyRoutineUpdate = {
+        activity: newActivityName,
+        activityDone: activityToUpdate.activityDone,
       };
-      const updatedProduct = await updateProduct(
+      const updatedActivity = await updateActivity(
         updatedData,
-        productToUpdate.id
+        activityToUpdate.id
       );
-      setProducts((prev) => {
-        const newProducts = prev.map((p) =>
-          p.id === productToUpdate.id ? updatedProduct : p
+      setActivities((prev) => {
+        const newActivities = prev.map((p) =>
+          p.id === activityToUpdate.id ? updatedActivity : p
         );
-        return newProducts.sort((a, b) => a.product.localeCompare(b.product));
+        return newActivities.sort((a, b) =>
+          a.activity.localeCompare(b.activity)
+        );
       });
-      if (toast.current) {
-        toast.current.show({
-          severity: "success",
-          summary: "Actualizado",
-          detail: "Producto actualizado correctamente",
-          life: 3000,
-        });
-      }
-
-      return updatedProduct;
+      showToast("Actividad actualizada correctamente", "success");
+      return updatedActivity;
     } catch (err) {
-      console.error("Error al actualizar producto:", err);
-      if (toast.current) {
-        toast.current.show({
-          severity: "error",
-          summary: "Error",
-          detail: "No se pudo actualizar el producto",
-          life: 3000,
-        });
-      }
+      console.error("Error al actualizar actividad:", err);
+      showToast("No se pudo actualizar la actividad", "error");
       throw err;
     }
   };
 
-  const handleConfirmUpdate = (newProductName: string) => {
-    updateNameProduct(newProductName);
+  const handleConfirmUpdate = (newActivityName: string) => {
+    updateNameActivity(newActivityName);
     onCloseUpdateModal();
   };
 
-  //Funciones para actualizar el checkbox
-  const updateProductGottenStatus = async (
-    productId: number,
-    productName: string,
-    productGotten: boolean
+  // Funciones para actualizar el checkbox
+  const updateActivityDoneStatus = async (
+    activityId: number,
+    activityName: string,
+    activityDone: boolean
   ) => {
     try {
-      const updatedData: ProductShopping = {
-        product: productName,
-        productGotten: productGotten,
+      const updatedData: DailyRoutineUpdate = {
+        activity: activityName,
+        activityDone: activityDone,
       };
 
-      const updatedProduct = await updateProduct(updatedData, productId);
+      const updatedActivity = await updateActivity(updatedData, activityId);
 
-      setProducts((prev) =>
-        prev.map((p) => (p.id === productId ? updatedProduct : p))
+      setActivities((prev) =>
+        prev.map((p) => (p.id === activityId ? updatedActivity : p))
       );
     } catch (err) {
       console.error("Error:", err);
-      setProducts((prev) =>
+      setActivities((prev) =>
         prev.map((p) =>
-          p.id === productId ? { ...p, productGotten: !productGotten } : p
+          p.id === activityId ? { ...p, activityDone: !activityDone } : p
         )
       );
+      showToast("No se pudo actualizar el estado de la actividad", "error");
     } finally {
       setUpdatingCheckbox(null);
     }
@@ -234,29 +203,29 @@ const useDailyRoutineTable = () => {
 
   const debouncedUpdateStatus = useRef(
     debounce(
-      (productId: number, productName: string, productGotten: boolean) => {
-        updateProductGottenStatus(productId, productName, productGotten);
+      (activityId: number, activityName: string, activityDone: boolean) => {
+        updateActivityDoneStatus(activityId, activityName, activityDone);
       },
       400
     )
   ).current;
 
   const handleCheckboxChange = (
-    productId: number,
-    productName: string,
+    activityId: number,
+    activityName: string,
     checked: boolean
   ) => {
-    setProducts((prev) =>
+    setActivities((prev) =>
       prev.map((p) =>
-        p.id === productId ? { ...p, productGotten: checked } : p
+        p.id === activityId ? { ...p, activityDone: checked } : p
       )
     );
 
-    setUpdatingCheckbox(productId);
-    debouncedUpdateStatus(productId, productName, checked);
+    setUpdatingCheckbox(activityId);
+    debouncedUpdateStatus(activityId, activityName, checked);
   };
 
-  //Effect de desmontado de debounce
+  // Effect de desmontado de debounce
   useEffect(() => {
     return () => {
       debouncedUpdateStatus.cancel();
@@ -264,8 +233,8 @@ const useDailyRoutineTable = () => {
   }, []);
 
   return {
-    products,
-    productToUpdate,
+    activities,
+    activityToUpdate,
     confirmDelete,
     handleConfirmDelete,
     handleConfirmCreate,
@@ -273,14 +242,13 @@ const useDailyRoutineTable = () => {
     onCloseDeleteModal,
     onCloseCreateModal,
     onCloseUpdateModal,
-    createProductModal,
-    updateProductModal,
+    createActModal,
+    updateActModal,
     isCreateModalOpen,
     isDeleteModalOpen,
     isUpdateModalOpen,
     handleCheckboxChange,
     updatingCheckbox,
-    toast,
     loading,
     error,
   };

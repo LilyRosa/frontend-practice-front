@@ -1,26 +1,24 @@
 "use client";
 
-import { InputText } from "primereact/inputtext";
-import { Button } from "primereact/button";
-import "./styles.css";
-import { Dialog } from "primereact/dialog";
+import { Modal } from "@/src/components/ui/Modal";
+import { Button } from "@/src/components/ui/Button";
+import { DataTable } from "@/src/components/ui/DataTable";
+import { Plus, Pencil, Trash2 } from "lucide-react";
+import { type ColumnDef } from "@tanstack/react-table";
 import useLoadCuriosities from "./LoadCuriosities";
 import { CreateCuriosityModal } from "../createCuriosity/CreateCuriosityModal";
 import { UpdateCuriosityModal } from "../updateCuriosity/UpdateCuriosityModal";
 import { DeleteCuriosityModal } from "../deleteCuriosity/DeleteCuriosityModal";
-import { Toast } from "primereact/toast";
 
 interface LoadCuriositiesProps {
   onClose: () => void;
   onCancel: () => void;
-  visible?: boolean;
   cat: CatOutput;
 }
 
 export const LoadCuriositiesModalView = ({
   onClose,
   onCancel,
-  visible = true,
   cat,
 }: LoadCuriositiesProps) => {
   const {
@@ -38,94 +36,95 @@ export const LoadCuriositiesModalView = ({
     handleDeleteCuriosity,
     handleUpdateCuriosity,
     curiosityToUpdate,
-    toast,
   } = useLoadCuriosities({ cat });
 
+  const columns: ColumnDef<CatCuriosities>[] = [
+    {
+      accessorKey: "description",
+      header: "Curiosidad",
+      cell: ({ row }) => (
+        <span className="text-body-medium text-on-surface">
+          {row.original.description}
+        </span>
+      ),
+    },
+    {
+      id: "actions",
+      header: "Acciones",
+      enableColumnFilter: false,
+      cell: ({ row }) => {
+        const curiosity = row.original;
+        return (
+          <div className="flex gap-2">
+            <Button
+              variant="icon"
+              onClick={() => onOpenUpdateCuriosityModal(curiosity)}
+            >
+              <Pencil size={16} />
+            </Button>
+            <Button
+              variant="icon"
+              onClick={() => onOpenDeleteCuriosityModal(curiosity)}
+            >
+              <Trash2 size={16} />
+            </Button>
+          </div>
+        );
+      },
+    },
+  ];
+
   return (
-    <Dialog visible={visible} onHide={onClose} header="Curiosidades">
-      <Toast ref={toast} position="bottom-right" className="custom-toast" />
-
-      <div className=" flex flex-col  bg-pink-100 p-2 h-160 w-200">
-        <div className="flex flex-col items-end p-5">
+    <Modal isOpen={true} onClose={onClose} title="Curiosidades" size="lg">
+      <div className="space-y-4">
+        {/* Botón nueva curiosidad */}
+        <div className="flex justify-end">
           <Button
-            className="p-button-create"
-            aria-label="Nueva Curiosidad"
-            label="Nueva Curiosidad"
-            icon="pi pi-plus"
-            size="large"
+            variant="primary"
+            icon={Plus}
             onClick={onOpenCreateCuriosityModal}
-          />
+          >
+            Nueva Curiosidad
+          </Button>
         </div>
-        <div className="glassmorphism-panel w-190 h-140 p-5 border border-white/30 shadow-lg backdrop-blur-md space-y-6">
-          <table className="divide-y divide-pink-300 min-w-full items-start">
-            <thead className="bg-pink-300/50">
-              <tr>
-                <th className="text-xl text-pink-700 text-left px-6 py-2">
-                  Curiosidades
-                </th>
-                <th className="text-xl text-pink-700 text-left px-6 py-2">
-                  Acciones
-                </th>
-              </tr>
-            </thead>
-            <tbody className="text-lg text-pink-500 font-bold divide-y divide-pink-300">
-              {curiosities.map((c) => (
-                <tr key={c.id} className="hover:bg-pink-100">
-                  <td className="px-6 py-3">
-                    <div className="flex gap-3">
-                      <span>{c.description}</span>
-                    </div>
-                  </td>
-                  <td className="button-group flex gap-4 pt-2 pb-2">
-                    <Button
-                      icon="pi pi-pencil"
-                      className="p-button-table"
-                      onClick={() => onOpenUpdateCuriosityModal(c)}
-                    />
-                    <Button
-                      icon="pi pi-trash"
-                      className="p-button-table"
-                      onClick={() => onOpenDeleteCuriosityModal(c)}
-                    />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div className="flex flex-col justify-end gap-4 sm:flex-row p-5 ">
-          <Button
-            label="Cerrar"
-            className="p-button-reject"
-            onClick={onCancel}
-          />
-        </div>
-        {isCreateCuriosityModalOpen && (
-          <CreateCuriosityModal
-            onConfirm={handleCreateCuriosity}
-            onCancel={onCloseCreateCuriosityModal}
-            onClose={onCloseCreateCuriosityModal}
-            cat={cat}
-          />
-        )}
 
-        {isUpdateCuriosityModalOpen && (
-          <UpdateCuriosityModal
-            onConfirm={handleUpdateCuriosity}
-            onClose={onCloseUpdateCuriosityModal}
-            onCancel={onCloseUpdateCuriosityModal}
-            curiosity={curiosityToUpdate}
-          />
-        )}
+        {/* Tabla con TanStack */}
+        <DataTable data={curiosities} columns={columns} />
 
-        {isDeleteCuriosityModalOpen && (
-          <DeleteCuriosityModal
-            onConfirm={handleDeleteCuriosity}
-            onClose={onCLoseDeleteCuriosityModal}
-            onCancel={onCLoseDeleteCuriosityModal}
-          />
-        )}
+        {/* Botón cerrar */}
+        <div className="flex justify-end pt-2">
+          <Button variant="secondary" onClick={onCancel}>
+            Cerrar
+          </Button>
+        </div>
       </div>
-    </Dialog>
+
+      {/* Modales anidados */}
+      {isCreateCuriosityModalOpen && (
+        <CreateCuriosityModal
+          onConfirm={handleCreateCuriosity}
+          onClose={onCloseCreateCuriosityModal}
+          onCancel={onCloseCreateCuriosityModal}
+          cat={cat}
+        />
+      )}
+
+      {isUpdateCuriosityModalOpen && (
+        <UpdateCuriosityModal
+          onConfirm={handleUpdateCuriosity}
+          onClose={onCloseUpdateCuriosityModal}
+          onCancel={onCloseUpdateCuriosityModal}
+          curiosity={curiosityToUpdate}
+        />
+      )}
+
+      {isDeleteCuriosityModalOpen && (
+        <DeleteCuriosityModal
+          onConfirm={handleDeleteCuriosity}
+          onClose={onCLoseDeleteCuriosityModal}
+          onCancel={onCLoseDeleteCuriosityModal}
+        />
+      )}
+    </Modal>
   );
 };

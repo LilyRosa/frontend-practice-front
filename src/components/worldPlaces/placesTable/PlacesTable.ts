@@ -1,6 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Toast } from "primereact/toast";
-import debounce from "lodash.debounce";
+import { useCallback, useEffect, useState } from "react";
 
 import {
   WorldPlaceCreateInput,
@@ -13,6 +11,7 @@ import {
   getAllPlaces,
   updatePlace,
 } from "@/src/api/world-places/services/worldPlaces.service";
+import { useToast } from "@/src/components/ui/ToastContext";
 
 const usePlacesTable = () => {
   const [loading, setLoading] = useState(true);
@@ -27,14 +26,14 @@ const usePlacesTable = () => {
     null
   );
 
-  //Estados de los modales
+  // Estados de los modales
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
-  const toast = useRef<Toast>(null);
+  const { showToast } = useToast();
 
-  //Cargar todos los lugares
+  // Cargar todos los lugares
   const loadPlaces = useCallback(async () => {
     try {
       setLoading(true);
@@ -44,19 +43,20 @@ const usePlacesTable = () => {
       );
       setPlaces(response);
     } catch (err) {
-      console.log("Error al cargar los productos", err);
-      setError("Error al cargar los productos");
+      console.log("Error al cargar los lugares", err);
+      setError("Error al cargar los lugares");
+      showToast("Error al cargar los lugares", "error");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [showToast]);
 
-  //Efecto de carga de lugares
+  // Efecto de carga de lugares
   useEffect(() => {
     loadPlaces();
   }, [loadPlaces]);
 
-  //Funciones de modal de eliminar
+  // Funciones de modal de eliminar
   const onCloseDeleteModal = () => {
     setIsDeleteModalOpen(false);
     setPlaceToDelete(null);
@@ -65,10 +65,9 @@ const usePlacesTable = () => {
   const onOpenDeleteModal = (place: WorldPlaceOutput) => {
     setPlaceToDelete(place);
     setIsDeleteModalOpen(true);
-    console.log("LUGAR A ELIMINAR: ", placeToDelete);
   };
 
-  //Funciones de modal de crear
+  // Funciones de modal de crear
   const onCloseCreateModal = () => {
     setIsCreateModalOpen(false);
   };
@@ -77,7 +76,7 @@ const usePlacesTable = () => {
     setIsCreateModalOpen(true);
   };
 
-  //Funciones de modal de actualizar
+  // Funciones de modal de actualizar
   const onCloseUpdateModal = () => {
     setIsUpdateModalOpen(false);
     setPlaceToUpdate(null);
@@ -86,21 +85,16 @@ const usePlacesTable = () => {
   const onOpenUpdatePlaceModal = (place: WorldPlaceOutput) => {
     setPlaceToUpdate(place);
     setIsUpdateModalOpen(true);
-    console.log("Lugar para editar ", placeToUpdate);
   };
 
-  //Funciones para eliminar el place
+  // Funciones para eliminar el place
   const deleteWorldPlace = async (id: number) => {
-    await deletePlace(id);
-    setPlaces((prev) => prev.filter((p) => p.id !== id));
-
-    if (toast.current) {
-      toast.current.show({
-        severity: "success",
-        summary: "Eliminado",
-        detail: "Lugar eliminado correctamente",
-        life: 3000,
-      });
+    try {
+      await deletePlace(id);
+      setPlaces((prev) => prev.filter((p) => p.id !== id));
+      showToast("Lugar eliminado correctamente", "success");
+    } catch {
+      showToast("No se pudo eliminar el lugar", "error");
     }
   };
 
@@ -111,26 +105,16 @@ const usePlacesTable = () => {
     }
   };
 
-  //Funciones para crear places
-
+  // Funciones para crear places
   const createNewPlace = async (newPlace: WorldPlaceCreateInput) => {
     try {
       const createdPlace = await createPlace(newPlace);
-      setPlaces((prev) => {
-        const newPlaces = [...prev, createdPlace];
-        return newPlaces;
-      });
-      if (toast.current) {
-        toast.current.show({
-          severity: "success",
-          summary: "Creado",
-          detail: "Lugar creado correctamente",
-          life: 3000,
-        });
-      }
+      setPlaces((prev) => [...prev, createdPlace]);
+      showToast("Lugar creado correctamente", "success");
       return createdPlace;
     } catch {
       console.log("Error al crear el nuevo lugar");
+      showToast("No se pudo crear el lugar", "error");
     }
   };
 
@@ -148,8 +132,7 @@ const usePlacesTable = () => {
     onCloseCreateModal();
   };
 
-  //Funciones para actualizar places
-
+  // Funciones para actualizar places
   const updateNewPlace = async (newPlace: WorldPlaceOutput) => {
     if (!placeToUpdate) return;
     try {
@@ -166,26 +149,11 @@ const usePlacesTable = () => {
         );
         return newPlaces.sort((a, b) => a.place.localeCompare(b.place));
       });
-      if (toast.current) {
-        toast.current.show({
-          severity: "success",
-          summary: "Actualizado",
-          detail: "Producto actualizado correctamente",
-          life: 3000,
-        });
-      }
-
+      showToast("Lugar actualizado correctamente", "success");
       return updatedPlace;
     } catch (err) {
       console.error("Error al actualizar lugar:", err);
-      if (toast.current) {
-        toast.current.show({
-          severity: "error",
-          summary: "Error",
-          detail: "No se pudo actualizar el lugar",
-          life: 3000,
-        });
-      }
+      showToast("No se pudo actualizar el lugar", "error");
       throw err;
     }
   };
@@ -206,9 +174,7 @@ const usePlacesTable = () => {
     onCloseUpdateModal();
   };
 
-  //Funciones para actualizar el visitado de lugares
-
-  // En usePlacesTable
+  // Funciones para actualizar el visitado de lugares
   const handleUpdateVisitedPlace = useCallback(
     async (place: WorldPlaceOutput) => {
       try {
@@ -228,32 +194,21 @@ const usePlacesTable = () => {
           return newPlaces.sort((a, b) => a.place.localeCompare(b.place));
         });
 
-        if (toast.current) {
-          toast.current.show({
-            severity: "success",
-            summary: "Actualizado",
-            detail: `Lugar marcado como ${
-              updatedPlace.visited ? "visitado" : "no visitado"
-            }`,
-            life: 3000,
-          });
-        }
+        showToast(
+          `Lugar marcado como ${
+            updatedPlace.visited ? "visitado" : "no visitado"
+          }`,
+          "success"
+        );
 
         return updatedPlace;
       } catch (err) {
         console.error("Error al actualizar lugar:", err);
-        if (toast.current) {
-          toast.current.show({
-            severity: "error",
-            summary: "Error",
-            detail: "No se pudo actualizar el lugar",
-            life: 3000,
-          });
-        }
+        showToast("No se pudo actualizar el lugar", "error");
         throw err;
       }
     },
-    [toast]
+    [showToast]
   );
 
   return {
@@ -276,7 +231,6 @@ const usePlacesTable = () => {
     isDeleteModalOpen,
     isUpdateModalOpen,
 
-    toast,
     loading,
     error,
   };

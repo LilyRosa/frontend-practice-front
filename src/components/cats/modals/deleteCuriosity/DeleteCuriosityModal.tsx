@@ -1,34 +1,29 @@
-import { ConfirmDialog } from "primereact/confirmdialog";
-import "./styles.css";
+"use client";
+
+import { Modal } from "@/src/components/ui/Modal";
 
 interface DeleteCuriosityModalProps {
   onConfirm: () => void;
   onCancel: () => void;
   onClose: () => void;
-  visible?: boolean;
 }
 
 export const DeleteCuriosityModal = ({
   onConfirm,
-  onCancel,
   onClose,
-  visible = true,
 }: DeleteCuriosityModalProps) => {
   return (
-    <>
-      <ConfirmDialog
-        visible={visible}
-        header="Confirmación de Eliminación"
-        message="¿Desea eliminar esta curiosidad permanentemente?"
-        acceptLabel="Aceptar"
-        rejectLabel="Cancelar"
-        accept={onConfirm}
-        reject={onCancel}
-        onHide={onClose}
-        acceptClassName="p-button-accept p-button-dialog"
-        rejectClassName="p-button-reject p-button-dialog"
-        className="dialog"
-      />
-    </>
+    <Modal
+      isOpen={true}
+      onClose={onClose}
+      title="Confirmación de Eliminación"
+      onConfirm={onConfirm}
+      confirmLabel="Aceptar"
+      cancelLabel="Cancelar"
+      confirmVariant="danger"
+      size="sm"
+    >
+      <p>¿Desea eliminar esta curiosidad permanentemente?</p>
+    </Modal>
   );
 };

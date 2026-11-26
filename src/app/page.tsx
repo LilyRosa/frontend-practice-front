@@ -2,101 +2,96 @@
 
 import { useRouter } from "next/navigation";
 import "./styles.css";
-import { Button } from "primereact/button";
+import {
+  ShoppingCart,
+  CalendarDays,
+  Drama,
+  Cat,
+  Clock,
+  Globe,
+  Palette,
+} from "lucide-react";
+import { Button } from "../components/ui/Button";
+import { InitialCard } from "../components/ui/InitialCard";
+
+const proyectos = [
+  {
+    titulo: "Lista de Shopping",
+    descripcion: "Crea tu lista, marca o elimina productos.",
+    icono: ShoppingCart,
+    ruta: "/shopping",
+  },
+  {
+    titulo: "Planificación diaria",
+    descripcion: "Organiza tus tareas del día y márcalas.",
+    icono: CalendarDays,
+    ruta: "/planificacion",
+  },
+  {
+    titulo: "Resumen del día",
+    descripcion: "Registra tu emoción y una nota del día.",
+    icono: Drama,
+    ruta: "/resumen",
+  },
+  {
+    titulo: "Mis gatos",
+    descripcion: "Registra tus gatos y sus datos.",
+    icono: Cat,
+    ruta: "/gatos",
+  },
+  {
+    titulo: "Reloj Digital",
+    descripcion: "Ve la hora en tiempo real.",
+    icono: Clock,
+    ruta: "/reloj",
+  },
+  {
+    titulo: "Formación de colores",
+    descripcion: "Crea colores y obtén su código RGB.",
+    icono: Palette,
+    ruta: "/colores",
+  },
+  {
+    titulo: "Lugares del mundo",
+    descripcion: "Registra los lugares que quieres conocer.",
+    icono: Globe,
+    ruta: "/lugares",
+  },
+];
 
 export default function Home() {
   const router = useRouter();
+
   return (
-    <div className="glassmorphism-panel p-10 m-5">
-      <div className="">
-        <div className="flex flex-col items-center justify-center">
-          <h3 className="font-bold text-2xl text-pink-800 mb-8">
-            BIENVENIDO A MI PRACTICA DE DESARROLLO FRONTEND
-          </h3>
-          <div className="main-panel p-10">
-            <span className="text-xl text-gray-600">
-              Este proyecto ha sido desarrollado para practicar mis habilidades
-              en el desarrollo web, especificamente en el desarrollo front con
-              el framework de React Next.js.
-            </span>
-            <span className="text-xl text-gray-600 mb-5">
-              Cuenta con varias secciones de miniproyectos interesantes e
-              interactivos que pueden ser de mucha ayuda. A continuación le
-              muestro lo que puede encontrar y una breve explicación de su uso.
-            </span>
-          </div>
+    <div className="min-h-screen bg-background">
+      <div className="max-w-5xl mx-auto p-4 md:p-8">
+        <header className="text-center mb-8 md:mb-12">
+          <h1 className="text-2xl md:text-4xl font-extrabold text-on-background mb-2">
+            Miniproyectos
+          </h1>
+          <p className="text-sm md:text-base text-on-background/60 max-w-2xl mx-auto">
+            Miniproyectos interactivos para practicar React y Next.js.
+          </p>
+        </header>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          {proyectos.map((p) => {
+            return (
+              <InitialCard
+                key={p.titulo}
+                title={p.titulo}
+                description={p.descripcion}
+                icon={p.icono}
+              />
+            );
+          })}
         </div>
 
-        <dl className="p-5">
-          <div className="target-container">
-            <dt>Lista de Shopping</dt>
-            <dd>
-              En esta sección puede crear su propia lista de shopping y marcar o
-              eliminar los productos que desee.
-            </dd>
-          </div>
-
-          <div className="target-container">
-            <dt>Planificación diaria</dt>
-            <dd>
-              En esta sección puede crear listas de las tareas que necesita
-              hacer en el día e irlas marcando en cuanto estén hechas.
-            </dd>
-          </div>
-
-          <div className="target-container">
-            <dt>Resumen del día</dt>
-            <dd>
-              Aquí puedes marcar la emoción que ha prevalecido en tu día y una
-              pequeña descripción de este
-            </dd>
-          </div>
-
-          <div className="target-container">
-            <dt>Mis gatos</dt>
-            <dd>
-              Sección para registrar los gatos que he tenido y sus
-              características y datos principales
-            </dd>
-          </div>
-
-          <div className="target-container">
-            <dt>Pros y Contras</dt>
-            <dd>
-              Si tienes que tomar una decisión esta es la sección perfecta para
-              definir lo que ganas y pierdes con ella
-            </dd>
-          </div>
-
-          <div className="target-container">
-            <dt>Reloj Digital</dt>
-            <dd>Permite ver la hora</dd>
-          </div>
-
-          <div className="target-container">
-            <dt>Lugares del mundo</dt>
-            <dd>
-              Sección para llevar un registro de todos los lugares del mundo que
-              quieres conocer, poner el país en el que se encuentra y una breve
-              descripción de las experiencias que quieres vivir ahí
-            </dd>
-          </div>
-
-          <div className="target-container">
-            <dt>Formación de colores</dt>
-            <dd>
-              Sección ideal para crear colores y obtener su código en formato
-              RGB
-            </dd>
-          </div>
-        </dl>
-      </div>
-      <div className="flex flex-col justify-center items-center">
-        <Button
-          label="Iniciar sesión"
-          onClick={() => router.push("/auth/login")}
-          className="btn-inicio"
-        />
+        <div className="flex justify-center mt-10 md:mt-14">
+          <Button variant="primary" onClick={() => router.push("/auth/login")}>
+            Iniciar Sesión
+          </Button>
+        </div>
       </div>
     </div>
   );

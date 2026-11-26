@@ -4,7 +4,7 @@ export interface DailyRoutineCreate {
 
 export interface DailyRoutineUpdate {
   activity: string;
-  activityDOne: boolean;
+  activityDone: boolean;
 }
 
 export interface DailyRoutineOutput {

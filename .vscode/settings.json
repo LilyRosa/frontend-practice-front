@@ -1,0 +1,7 @@
+{
+  "workbench.externalBrowser": "firefox",
+  "workbench.browser.openLocalhostLinks": false,
+  "files.associations": {
+    "*.css": "tailwindcss"
+  }
+}

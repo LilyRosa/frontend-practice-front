@@ -1,15 +1,15 @@
 "use client";
-import { Button } from "primereact/button";
-import { Dialog } from "primereact/dialog";
-import "./styles.css";
+
+import { Modal } from "@/src/components/ui/Modal";
+import { Input } from "@/src/components/ui/Input";
 import useUpdateProduct from "./UpdateProduct";
 import { ProductShoppingOutput } from "@/src/api/shopping/interface/shopping-interfaces";
-interface UseUpdateProductProps {
+
+interface UpdateProductViewProps {
   productToUpdate: ProductShoppingOutput | null;
   onConfirm: (product: string) => void;
   onClose: () => void;
   onCancel: () => void;
-  visible?: boolean;
 }
 
 export const UpdateProductView = ({
@@ -17,47 +17,33 @@ export const UpdateProductView = ({
   onConfirm,
   onCancel,
   onClose,
-  visible = true,
-}: UseUpdateProductProps) => {
-  const {
-    handleConfirm,
-    handleCancel,
-    handleClose,
-    productName,
-    setProductName,
-  } = useUpdateProduct({
-    productToUpdate,
-    onConfirm,
-    onCancel,
-    onClose,
-  });
+}: UpdateProductViewProps) => {
+  const { handleConfirm, handleClose, productName, setProductName } =
+    useUpdateProduct({
+      productToUpdate,
+      onConfirm,
+      onCancel,
+      onClose,
+    });
+
   return (
-    <Dialog visible={visible} onHide={handleClose} header="Actualizar Producto">
-      <div className="panel">
-        <div className="p-4 flex gap-4 pt-15 pb-10">
-          <label className="text-xl text-pink-700 font-bold">
-            Nombre del Producto
-          </label>
-          <input
-            type="text"
-            className="p-input"
-            value={productName}
-            onChange={(e) => setProductName(e.target.value)}
-          />
-        </div>
-        <div className="flex justify-end items-end">
-          <Button
-            label="Cancelar"
-            className="p-button-reject p-button-dialog"
-            onClick={handleCancel}
-          />
-          <Button
-            label="Aceptar"
-            className="p-button-accept p-button-dialog"
-            onClick={handleConfirm}
-          />
-        </div>
-      </div>
-    </Dialog>
+    <Modal
+      isOpen={true}
+      onClose={handleClose}
+      title="Actualizar producto"
+      onConfirm={handleConfirm}
+      confirmLabel="Guardar"
+      cancelLabel="Cancelar"
+      size="sm"
+    >
+      <Input
+        id="product-name"
+        label="Nombre del Producto"
+        placeholder="Ej. Leche, Pan, Huevos..."
+        value={productName}
+        onChange={(e) => setProductName(e.target.value)}
+        required
+      />
+    </Modal>
   );
 };
