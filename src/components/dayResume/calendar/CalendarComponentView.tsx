@@ -118,15 +118,15 @@ export const CalendarComponentView = ({
   };
 
   return (
-    <div className="p-10 flex justify-center">
-      {/* 🎨 Panel contenedor del calendario */}
-      <div className="w-full max-w-3xl bg-surface rounded-3xl shadow-lg p-6 md:p-8">
-        {/* Días de la semana como chips */}
-        <div className="grid grid-cols-7 gap-2 mb-2">
+    <div className="w-full p-4 md:p-8 flex justify-center">
+      {/* En móvil: ancho completo. En escritorio: max-w-3xl como antes */}
+      <div className="w-full md:max-w-2xl bg-surface rounded-3xl shadow-lg p-4 md:p-8">
+        {/* Días de la semana */}
+        <div className="grid grid-cols-7 gap-1 md:gap-2 mb-2">
           {daysOfWeek.map((d) => (
             <div
               key={d}
-              className="flex justify-center items-center py-2 rounded-lg bg-secondary/20 text-secondary font-semibold text-sm md:text-base"
+              className="flex justify-center items-center py-2 md:py-2 rounded-lg bg-secondary/20 text-secondary font-semibold text-xs md:text-sm"
             >
               <span className="hidden md:inline">{d}</span>
               <span className="md:hidden">{d.charAt(0)}</span>
@@ -135,7 +135,7 @@ export const CalendarComponentView = ({
         </div>
 
         {/* Celdas de los días */}
-        <div className="grid grid-cols-7 gap-2">
+        <div className="grid grid-cols-7 gap-1 md:gap-2">
           {Array.from({ length: getRealTotal() }, (_, i) => {
             const buttonNum = i + 1;
             const dayNumber = getDayNumber(i);
@@ -154,7 +154,7 @@ export const CalendarComponentView = ({
                   hasNumber && !isFuture && handleDayClick(dayNumber!)
                 }
                 disabled={!hasNumber || isFuture}
-                className={`aspect-square flex items-center justify-center rounded-xl text-body-medium font-medium transition-all
+                className={`aspect-square flex items-center justify-center rounded-lg md:rounded-xl text-sm md:text-base font-medium transition-all
                   ${!hasNumber ? "invisible" : ""}
                   ${
                     isFuture

@@ -8,7 +8,7 @@ export const MainView = () => {
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());
 
   return (
-    <div className="flex flex-col items-center p-5 m-5">
+    <div className="flex flex-col items-center w-full">
       <MenuComponentView
         selectedMonth={selectedMonth}
         onMonthChange={setSelectedMonth}

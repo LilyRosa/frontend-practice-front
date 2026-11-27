@@ -43,13 +43,15 @@ export const Sidebar = ({
 
   return (
     <aside
-      className={`fixed top-0 left-0 h-screen w-64 bg-surface shadow-lg z-30 flex flex-col
+      className={`
+        fixed top-0 left-0 h-screen w-64 bg-surface shadow-lg z-30 flex flex-col
         transition-transform duration-300 ease-in-out
-        ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
+        ${isOpen ? "translate-x-0" : "-translate-x-full"}
+      `}
     >
-      {/* Cabecera con hamburguesa */}
+      {/* Cabecera */}
       <div className="flex items-center justify-between p-4">
-        <h2 className="text-lg font-bold text-primary">Miniproyectos</h2>
+        <h2 className="text-title-medium text-primary">Miniproyectos</h2>
         <div className="flex items-center gap-2">
           <Button
             variant="icon"
@@ -76,7 +78,7 @@ export const Sidebar = ({
             <button
               key={s.page}
               onClick={() => onSectionChange(s.page)}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors text-left w-full ${
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-label-large transition-colors text-left w-full ${
                 isActive
                   ? "bg-primary text-on-primary shadow-sm"
                   : "text-on-surface/70 hover:bg-primary/10 hover:text-primary"

@@ -25,7 +25,7 @@ export const CatPanelView = () => {
         </Button>
       </div>
 
-      <div className="grid grid-cols-4 gap-4 m-10 mt-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 m-4 md:m-10 mt-6 md:mt-10">
         {cats.map((c: CatOutput) => (
           <CatCardView
             key={c.id}

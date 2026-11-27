@@ -8,7 +8,6 @@ export const ColorComponentView = () => {
   const [greenValue, setGreenValue] = useState(0);
   const [blueValue, setBlueValue] = useState(0);
 
-  // Handlers para inputs de texto
   const handleRedTextChange = (e: ChangeEvent<HTMLInputElement>) => {
     const numValue = Number(e.target.value);
     if (!isNaN(numValue)) {
@@ -42,7 +41,6 @@ export const ColorComponentView = () => {
     if (typeof blueValue === "string" && blueValue === "") setBlueValue(0);
   };
 
-  // Handlers para sliders nativos
   const handleRedSliderChange = (e: ChangeEvent<HTMLInputElement>) => {
     setRedValue(Number(e.target.value));
   };
@@ -53,7 +51,6 @@ export const ColorComponentView = () => {
     setBlueValue(Number(e.target.value));
   };
 
-  // Obtención de colores
   const rgbColor = `rgb(${redValue}, ${greenValue}, ${blueValue})`;
 
   const [colorName, setColorName] = useState("");
@@ -91,11 +88,11 @@ export const ColorComponentView = () => {
   }, [redValue, greenValue, blueValue]);
 
   return (
-    <div className="mx-10 my-20 p-10 w-full max-w-5xl rounded-3xl bg-surface/80 border border-primary/20 shadow-[0_0_24px_rgba(244,114,182,0.25)] backdrop-blur-md">
-      <div className="flex flex-row gap-10 justify-center items-center">
+    <div className="mx-4 md:mx-10 my-10 md:my-20 p-4 md:p-10 w-full max-w-5xl rounded-3xl bg-surface/80 border border-primary/20 shadow-[0_0_24px_rgba(244,114,182,0.25)] backdrop-blur-md">
+      <div className="flex flex-col md:flex-row gap-6 md:gap-10 justify-center items-center">
         {/* Rojo */}
-        <div className="flex flex-col gap-2">
-          <div className="w-40 h-40 bg-red-600 rounded-2xl" />
+        <div className="flex flex-col gap-2 w-full md:w-auto">
+          <div className="w-full md:w-40 h-24 md:h-40 bg-red-600 rounded-2xl" />
           <div className="space-y-2">
             <Input
               id="red"
@@ -112,14 +109,14 @@ export const ColorComponentView = () => {
               max={255}
               value={redValue}
               onChange={handleRedSliderChange}
-              className="w-40 h-2 rounded-full bg-surface accent-red-600 cursor-pointer"
+              className="w-full md:w-40 h-2 rounded-full bg-surface accent-red-600 cursor-pointer"
             />
           </div>
         </div>
 
         {/* Verde */}
-        <div className="flex flex-col gap-2">
-          <div className="w-40 h-40 bg-green-600 rounded-2xl" />
+        <div className="flex flex-col gap-2 w-full md:w-auto">
+          <div className="w-full md:w-40 h-24 md:h-40 bg-green-600 rounded-2xl" />
           <div className="space-y-2">
             <Input
               id="green"
@@ -135,14 +132,14 @@ export const ColorComponentView = () => {
               max={255}
               value={greenValue}
               onChange={handleGreenSliderChange}
-              className="w-40 h-2 rounded-full bg-surface accent-green-600 cursor-pointer"
+              className="w-full md:w-40 h-2 rounded-full bg-surface accent-green-600 cursor-pointer"
             />
           </div>
         </div>
 
         {/* Azul */}
-        <div className="flex flex-col gap-2">
-          <div className="w-40 h-40 bg-blue-600 rounded-2xl" />
+        <div className="flex flex-col gap-2 w-full md:w-auto">
+          <div className="w-full md:w-40 h-24 md:h-40 bg-blue-600 rounded-2xl" />
           <div className="space-y-2">
             <Input
               id="blue"
@@ -158,19 +155,19 @@ export const ColorComponentView = () => {
               max={255}
               value={blueValue}
               onChange={handleBlueSliderChange}
-              className="w-40 h-2 rounded-full bg-surface accent-blue-600 cursor-pointer"
+              className="w-full md:w-40 h-2 rounded-full bg-surface accent-blue-600 cursor-pointer"
             />
           </div>
         </div>
       </div>
 
       {/* Previsualización */}
-      <div className="flex flex-col justify-center items-center p-10 gap-4">
+      <div className="flex flex-col justify-center items-center p-4 md:p-10 gap-4">
         <div
-          className="w-50 h-50 border-2 border-outline rounded-2xl"
+          className="w-40 h-40 md:w-50 md:h-50 border-2 border-outline rounded-2xl"
           style={{ backgroundColor: rgbColor }}
         />
-        <span className="text-body-medium text-on-surface">
+        <span className="text-body-medium text-on-surface text-center">
           {loadingColor
             ? "Cargando color..."
             : `${colorName}: rgb(${redValue}, ${greenValue}, ${blueValue})`}

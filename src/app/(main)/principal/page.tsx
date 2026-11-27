@@ -16,7 +16,9 @@ export default function PrincipalPage() {
   const [currentPage, setCurrentPage] = useState("shopping");
 
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
-  const openSection = (section: string) => setCurrentPage(section);
+  const openSection = (section: string) => {
+    setCurrentPage(section);
+  };
 
   const renderPage = () => {
     switch (currentPage) {
@@ -41,6 +43,15 @@ export default function PrincipalPage() {
 
   return (
     <div className="min-h-screen bg-background">
+      {/* Overlay solo en móvil */}
+      {isSidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/40 z-20 md:hidden"
+          onClick={toggleSidebar}
+          aria-hidden="true"
+        />
+      )}
+
       <Sidebar
         onSectionChange={openSection}
         activeSection={currentPage}
@@ -48,12 +59,12 @@ export default function PrincipalPage() {
         onToggle={toggleSidebar}
       />
 
-      {/* Contenido: se desplaza a la derecha cuando el sidebar está abierto */}
+      {/* Contenido: se desplaza en escritorio según isOpen; en móvil nunca se desplaza */}
       <main
-        className={`transition-all duration-300 ease-in-out p-8
-          ${isSidebarOpen ? "ml-64" : "ml-0"}`}
+        className={`transition-all duration-300 ease-in-out p-4 md:p-8
+          ${isSidebarOpen ? "md:ml-64" : "md:ml-0"}`}
       >
-        {/* Botón hamburguesa flotante solo cuando el sidebar está cerrado */}
+        {/* Botón hamburguesa cuando el sidebar está cerrado (móvil y escritorio) */}
         {!isSidebarOpen && (
           <button
             onClick={toggleSidebar}

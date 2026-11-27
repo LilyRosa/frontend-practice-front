@@ -50,7 +50,7 @@ export function Modal({
       onClick={onClose}
     >
       <div
-        className={`w-full ${sizeClasses[size]} bg-surface rounded-2xl shadow-xl p-6 space-y-5`}
+        className={`w-full ${sizeClasses[size]} max-h-[90vh] bg-surface rounded-2xl shadow-xl p-4 md:p-6 space-y-4 md:space-y-5 flex flex-col`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabecera */}
@@ -65,12 +65,14 @@ export function Modal({
           </button>
         </div>
 
-        {/* Contenido */}
-        <div className="text-body-medium text-on-surface/80">{children}</div>
+        {/* Contenido con scroll si es muy alto */}
+        <div className="flex-1 overflow-y-auto text-body-medium text-on-surface/80">
+          {children}
+        </div>
 
         {/* Acciones */}
         {onConfirm && (
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 md:gap-3 pt-2">
             <Button variant="secondary" onClick={onClose}>
               {cancelLabel}
             </Button>
