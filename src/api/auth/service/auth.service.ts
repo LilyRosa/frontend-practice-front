@@ -1,7 +1,12 @@
 "use client";
 
 import api from "@/src/api/common/base.axios";
-import { LoginInputDto, LoginOutputDto } from "../interface/auth.interfaces";
+import {
+  LoginInputDto,
+  LoginOutputDto,
+  RegisterInputDto,
+  RegisterOutputDto,
+} from "../interface/auth.interfaces";
 
 export const login = async (
   loginData: LoginInputDto
@@ -14,7 +19,7 @@ export const login = async (
   }
 };
 
-/*export const register = async (
+export const register = async (
   registerData: RegisterInputDto
 ): Promise<RegisterOutputDto> => {
   try {
@@ -26,4 +31,4 @@ export const login = async (
   } catch (error) {
     throw error;
   }
-};*/
+};

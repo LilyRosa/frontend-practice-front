@@ -1,7 +1,6 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import "./styles.css";
 import {
   ShoppingCart,
   CalendarDays,
@@ -11,7 +10,7 @@ import {
   Globe,
   Palette,
 } from "lucide-react";
-import { Button } from "../components/ui/Button";
+import { Navbar } from "../components/layout/Navbar";
 import { InitialCard } from "../components/ui/InitialCard";
 
 const proyectos = [
@@ -60,37 +59,29 @@ const proyectos = [
 ];
 
 export default function Home() {
-  const router = useRouter();
-
   return (
     <div className="min-h-screen bg-background">
+      <Navbar />
+
       <div className="max-w-5xl mx-auto p-4 md:p-8">
         <header className="text-center mb-8 md:mb-12">
-          <h1 className="text-2xl md:text-4xl font-extrabold text-on-background mb-2">
+          <h1 className="text-headline-large text-on-background mb-2">
             Miniproyectos
           </h1>
-          <p className="text-sm md:text-base text-on-background/60 max-w-2xl mx-auto">
+          <p className="text-body-medium text-on-background/60 max-w-2xl mx-auto">
             Miniproyectos interactivos para practicar React y Next.js.
           </p>
         </header>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-          {proyectos.map((p) => {
-            return (
-              <InitialCard
-                key={p.titulo}
-                title={p.titulo}
-                description={p.descripcion}
-                icon={p.icono}
-              />
-            );
-          })}
-        </div>
-
-        <div className="flex justify-center mt-10 md:mt-14">
-          <Button variant="primary" onClick={() => router.push("/auth/login")}>
-            Iniciar Sesión
-          </Button>
+          {proyectos.map((p) => (
+            <InitialCard
+              key={p.titulo}
+              title={p.titulo}
+              description={p.descripcion}
+              icon={p.icono}
+            />
+          ))}
         </div>
       </div>
     </div>

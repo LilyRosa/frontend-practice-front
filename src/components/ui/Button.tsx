@@ -22,7 +22,7 @@ export function Button({
   const base =
     variant === "icon"
       ? "w-10 h-10 flex items-center justify-center rounded-full transition-all duration-200"
-      : "flex items-center justify-center gap-2 rounded-xl px-10 py-4 text-xl font-medium transition-colors";
+      : "flex items-center justify-center gap-2 rounded-xl px-8 py-2 text-label-large font-medium transition-colors";
 
   const styles = {
     primary:

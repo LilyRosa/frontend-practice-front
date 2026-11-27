@@ -31,7 +31,7 @@ export default function Login() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <div className="w-full max-w-md p-8 md:p-10 rounded-3xl bg-surface shadow-lg space-y-8">
-        <h1 className="text-primary font-bold text-3xl md:text-4xl text-center">
+        <h1 className="text-primary font-bold text-headline-large text-center">
           Iniciar Sesión
         </h1>
 

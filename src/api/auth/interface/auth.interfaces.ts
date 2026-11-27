@@ -6,3 +6,12 @@ export interface LoginInputDto {
 export interface LoginOutputDto {
   accessToken: string;
 }
+
+export interface RegisterInputDto {
+  username: string;
+  password: string;
+}
+
+export interface RegisterOutputDto {
+  message: string;
+}
