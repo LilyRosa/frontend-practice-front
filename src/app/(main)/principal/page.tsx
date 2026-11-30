@@ -1,7 +1,7 @@
 "use client";
 
 import { Sidebar } from "@/src/components/layout/Sidebar";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu } from "lucide-react";
 import ShoppingPage from "../shopping/page";
 import ColorsPage from "../colors/page";
@@ -14,11 +14,26 @@ import DailyRoutinePage from "../dailyRoutine/page";
 export default function PrincipalPage() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [currentPage, setCurrentPage] = useState("shopping");
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Al cargar, leer la sección guardada en localStorage
+  useEffect(() => {
+    const savedPage = localStorage.getItem("currentPage");
+    if (savedPage) {
+      setCurrentPage(savedPage);
+    }
+    setIsLoaded(true);
+  }, []);
+
+  // Cada vez que cambia la sección, guardarla en localStorage
+  useEffect(() => {
+    if (isLoaded) {
+      localStorage.setItem("currentPage", currentPage);
+    }
+  }, [currentPage, isLoaded]);
 
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
-  const openSection = (section: string) => {
-    setCurrentPage(section);
-  };
+  const openSection = (section: string) => setCurrentPage(section);
 
   const renderPage = () => {
     switch (currentPage) {
@@ -41,9 +56,10 @@ export default function PrincipalPage() {
     }
   };
 
+  if (!isLoaded) return null; // evita parpadeo de "shopping" antes de cargar
+
   return (
     <div className="min-h-screen bg-background">
-      {/* Overlay solo en móvil */}
       {isSidebarOpen && (
         <div
           className="fixed inset-0 bg-black/40 z-20 md:hidden"
@@ -59,12 +75,10 @@ export default function PrincipalPage() {
         onToggle={toggleSidebar}
       />
 
-      {/* Contenido: se desplaza en escritorio según isOpen; en móvil nunca se desplaza */}
       <main
         className={`transition-all duration-300 ease-in-out p-4 md:p-8
           ${isSidebarOpen ? "md:ml-64" : "md:ml-0"}`}
       >
-        {/* Botón hamburguesa cuando el sidebar está cerrado (móvil y escritorio) */}
         {!isSidebarOpen && (
           <button
             onClick={toggleSidebar}
